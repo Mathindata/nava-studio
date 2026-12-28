@@ -5,7 +5,7 @@
 <div class="line"></div><button id="project" data-a="project"></button><span id="saved"></span>
 <div class="space"></div><button data-a="undo" title="Undo (Ctrl Z)" id="undo" data-i="undo"></button><button id="redo" data-a="redo" title="Redo (Ctrl Shift Z)" data-i="redo"></button>
 <button data-a="compare" class="soft compareBtn" data-i="wave" title="Hear the same melody in two tunings">Compare</button><button data-a="help" title="Quick guide" data-i="help"></button><div class="line"></div>
-<button class="border songsButton" title="Song library" data-a="songs" data-i="notes">Songs</button><button class="border" data-a="files" data-i="folder">Projects</button><button class="primary" data-a="export" data-i="download">Export</button>
+<button class="border discoverBtn" data-a="community" title="Community library" data-i="library">Community</button><button class="border songsButton" title="Song library" data-a="songs" data-i="notes">Songs</button><button class="border" data-a="files" data-i="folder">Projects</button><button class="primary" data-a="export" data-i="download">Export</button>
 </div></header>
 <main class="wrap">
 <section id="transport" class="panel"></section>
@@ -16,5 +16,5 @@
 <section class="panel arrange"><div class="row"><h2>Arrangement</h2><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
 </main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><div class="space"></div><button data-a="close" data-i="close" title="Close"></button></div><div id="body"></div></dialog>
-<input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
+<input type="file" id="localVersions" accept=".json" multiple hidden><input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
 <script>/*SCRIPT*/</script></body></html>

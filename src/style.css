@@ -236,3 +236,84 @@ main.wrap{grid-template-columns:minmax(0,1fr)}
 #body #message input{width:100%}
 @media(max-width:1100px){.head .compareBtn{font-size:0;gap:0;width:34px}#saved{display:none}}
 @media(max-width:455px){.head button[data-a="help"]{display:none}.head #project{max-width:26vw}.head .brand{font-size:0;gap:0}.head .line{display:none}}
+#body .shareIntro,.creditCard{background:#f3f0ff;color:#493879;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+#body .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+#body .consent input{width:18px;height:18px;flex:none;margin:2px 0}
+#body .creditCard summary{font-weight:650;cursor:pointer}
+#body .creditCard p{font-size:14px;margin:8px 0}
+.creditCard ol{margin:4px 0;padding-left:18px}
+.creditCard small{display:block;color:#605e77}
+.creditCard li+li{margin-top:8px}
+#body .related{display:grid;gap:5px;min-width:0}
+#body .related button{white-space:normal;font-size:14px;overflow-wrap:anywhere;flex-wrap:wrap;max-width:100%}
+#body .songName small{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#body .songName{text-align:left;min-width:0}
+#body .songName[hidden],#body #songDetail[hidden],#body #noResults[hidden]{display:none}
+#songSearch{width:100%}
+#modal.libraryOpen{width:min(965px,96vw);padding:20px 24px}
+.libraryOpen #body{gap:12px}
+.libraryOpen .songGrid{grid-template-columns:minmax(0,1fr) minmax(0,1.85fr);gap:14px;align-items:start}
+.libraryOpen #songList{max-height:min(510px,57vh)}
+.libraryOpen #songDetail{gap:11px;align-content:start;overflow-wrap:anywhere}
+.libraryOpen #songDetail h2{margin:4px 0}
+.libraryOpen .songName{min-height:59px;flex-shrink:0;white-space:nowrap}
+.savedStar:after{content:'★';margin-left:auto;color:#c27c00}
+#shelves,.catalogTools,.editionActions,.editionTags,.byline,.compareChoices,#pairGraphic{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.catalogTools #songSearch{flex:1;min-width:180px}
+#shelves button,.editionActions button{min-height:32px;padding:6px 10px;font-size:14px}
+.facets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.facets label,.compareChoices label{min-width:0}
+#body .facets select{font-size:14px}
+#body .facets label{font-size:12px;font-weight:600}
+.editionTags>*{font-size:12px;font-weight:600;color:#524481;background:#f1eefc;padding:4px 9px;border-radius:7px}
+.editionTags b{color:#14685b;background:#def8f2}
+.byline,.review,.related{font-size:14px;color:#555972}
+button.authorBtn{font-size:14px;font-weight:650;color:var(--purple);padding:1px;min-height:20px;height:auto;white-space:normal;overflow-wrap:anywhere}
+#body summary{cursor:pointer}
+#body .related button{display:block;margin:6px 0}
+#body .metaInputs label{margin-top:8px}
+#body .profile{overflow-wrap:anywhere;padding:20px}
+.profile h2,.profile p{padding-bottom:8px}
+#body .editionActions #starToggle[aria-pressed=true]{color:#7b4c08;border-color:#f2ce89;background:#fff5dd}
+#body .review{background:#ecf9f3;color:#126556;padding:10px;border-radius:9px}
+#body textarea{font:inherit;resize:vertical;border:1px solid var(--border);border-radius:10px;padding:12px}
+.compareChoices label,#pairGraphic .side{flex:1;min-width:0;display:grid;gap:9px;overflow-wrap:anywhere}
+#pairGraphic{align-items:stretch}
+#pairGraphic .side{align-content:start;min-width:0;background:#f4f0ff;color:#5037b7;padding:18px;border-radius:14px}
+#pairGraphic .side+.side{background:#e3f7f3;color:#076d60}
+.side svg{width:100%;fill:currentColor;background:repeating-linear-gradient(90deg,#21165012 0 1px,transparent 1px 25%)}
+#body #pairNav button{flex:0 0 40px;font-size:23px}
+#body #pairNav label{text-align:center}
+#body #pairNav input{background:#e7e2f7}
+#body #pairNav input::-webkit-slider-thumb{background:var(--purple)}
+#body .creditCard{padding:9px 12px}
+#body .songInfo p{font-size:14px}
+@media(max-width:1230px){#saved{display:none}}
+@media(max-width:710px){
+ #modal.libraryOpen{padding:14px}
+ .libraryOpen .songGrid{grid-template-columns:minmax(0,1fr)}
+ .libraryOpen #songList{max-height:150px}
+ .libraryOpen .songName{min-height:50px}
+ .facets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .compareChoices{display:grid;grid-template-columns:minmax(0,1fr)}
+ #pairGraphic .side{padding:10px;font-size:14px}
+ #body .catalogTools button,#shelves button,.editionActions button{font-size:13px;padding:6px 8px}
+}
+
+#body .catalogTools input{min-height:41px}
+#body .editionActions button{white-space:normal}
+#body .facets select{width:100%;text-overflow:ellipsis}
+#body .side strong{overflow-wrap:anywhere}
+#body #issueLink:empty{display:none}
+#body :is(.profile,.byline,.metaInputs,.creditCard,.compareChoices) *{min-width:0}
+#body .list>.item span{white-space:normal;min-width:0}
+#body .editionTags span{overflow-wrap:anywhere;max-width:100%}
+@media(max-width:460px){
+ #body .catalogTools #songSearch{flex-basis:100%}
+ #body #shelves{gap:3px}
+ #body #shelves .space{display:none}
+ #modal.libraryOpen .songGrid{gap:10px}
+ #modal.libraryOpen #songList{max-height:118px}
+ #modal.libraryOpen #songDetail{padding:12px}
+ .head .discoverBtn{display:none}
+}

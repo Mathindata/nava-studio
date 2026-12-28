@@ -15,8 +15,8 @@ function rename(key){
  change(()=>obj.name=s)
  },key==='project'?row(plain('files','Projects'),plain('new','New song')):'');$('titleInput').select()
 }
-function download(blob,ext){
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name()+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+function download(blob,ext,basename=name()){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=basename+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function jsonFile(){download(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),'.nava.json');closeModal()}
 function files(){
@@ -24,10 +24,11 @@ function files(){
  modal('Projects',sub('This browser autosaves one draft. Save a snapshot here or download an editable file to move between computers.')+
  row(plain('new','New song'),plain('demo','Load demo'))+
  item('save','folder','Save snapshot',p.name+' · this browser')+item('json','download','Download project','Nava JSON · includes all patterns and layers')+
+ item('contribute','notes','Prepare a contribution','Optional · add credits and download a separate file')+
  item('open','folder','Open project or import MIDI','Nava JSON · MIDI type 0 or 1')+(items.length?list(items.map((a,i)=>item('load:'+i,'notes',a.p.name,a.date)+btn('forget:'+i,'trash','Delete snapshot','danger small'))):''))
 }
 function loadProject(q){
- try{validate(q)}catch{return toast('This file is not a valid Nava project.')}
+ try{q=workingScore(q)}catch{return toast('This file is not a valid Nava project.')}
  change(()=>{p=copy(q);resetView()},'Project loaded · Undo to restore previous draft')
 }
 function storeProject(){

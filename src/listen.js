@@ -10,9 +10,9 @@ function stopAudition(){
  if($('auditionPlay'))$('auditionPlay').innerHTML=icon('play')+' Listen';
  if($('listenProgress'))$('listenProgress').style.width='0%'
 }
-function playPreviewProject(q,idx=null,live=false,demo=null){
+function playPreviewProject(q,idx=null,live=false,demo=null,measureLength=null){
  stop(true);silencePreview();audioOn();
- let sequence=order(q,idx),N=bar(q.meter)*2,steps=N*sequence.length,b=bus(ctx,q);
+ let sequence=order(q,idx),N=measureLength||bar(q.meter)*2,steps=N*sequence.length,b=bus(ctx,q);
  const v=audition={b,timer:0,demo,first:ctx.currentTime+.04};let next=ctx.currentTime+.04,first=next,s=stepSec(q),x=0;
  if(live&&!demo)$('auditionPlay').innerHTML=icon('stop')+' Stop';
  function tick(){
@@ -35,29 +35,37 @@ function playPreviewProject(q,idx=null,live=false,demo=null){
  tick()
 }
 function listenEntries(){
- let a=book.map((entry,i)=>({name:entry[1],cat:entry[0],info:entry[9],build:()=>makeSong(entry)}));
+ let a=book.map((entry,i)=>({versionId:communitySongs.find(q=>q.name===entry[1]&&q.contribution.basis==='Practice')?.contribution.id,name:entry[1],cat:entry[0],info:entry[9],build:()=>makeSong(entry)}));
  for(let [i,k] of Object.keys(scales).entries())a.push({name:k,cat:'Studies',info:'Nava original · a two-bar study for hearing each degree of '+k+'.',build:()=>scaleStudy(i)});
  a.push({name:p.name,cat:'My songs',info:'Current project · preview another scale before applying it.',build:()=>copy(p)});
  for(let x of read(projects,[])){
   try{validate(x.p);a.push({name:x.p.name,cat:'My songs',info:'Saved snapshot · '+x.date,build:()=>copy(x.p)})}catch{}
  }
- return a
+ return a.concat(availableVersions().map(communityEntry))
 }
-const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs'];
+const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community'];
 function songMenu(tab=libraryTab,id=0){
  stop(true);silencePreview();libraryTab=tab;libraryChoice=id;
  listenList=listenEntries().filter(x=>x.cat===categories[tab]);
  if(id>=listenList.length)libraryChoice=0;
  modal('Song library',
  '<div id="genres">'+categories.map((k,j)=>btn('genre:'+j,'',k,tab===j?'on':'',k)).join('')+'</div>'+
+ (tab===communityTab?communityToolbar():'')+
  '<div class="songGrid"><div id="songList"></div><div id="songDetail"></div></div>'+
- '<div class="row shelfFoot"><span class="tiny">Previewing leaves your current draft unchanged.</span>'+btn('open','folder','Import MIDI or project','border','Import MIDI')+'</div>');
+ '<div class="row shelfFoot"><span class="tiny">'+(tab===communityTab?'Local previews clear on reload. Include all parent files.':'Previews leave your draft unchanged.')+'</span>'+btn('open','folder','Import MIDI or project','border','Import MIDI')+'</div>');
  $('modal').classList.add('libraryOpen');
- $('songList').innerHTML=listenList.map((s,i)=>btn('songPick:'+i,tab===5?'wave':'notes',s.name,'songName','<span class="cut">'+esc(s.name)+'</span>')).join('');
- pickSong(libraryChoice)
+ $('songList').innerHTML=listenList.map((s,i)=>btn('songPick:'+i,tab===5?'wave':'notes',s.name,'songName'+(s.credit&&starred(s.credit.id)?' savedStar':''),'<span class="cut">'+esc(s.name)+(s.credit?'<small>'+(featured(s.credit.id)?'Featured · ':'')+esc(s.credit.kind)+' · '+esc(s.credit.contributor)+'</small>':'')+'</span>')).join('');
+ if($('songSearch')){
+  shelfView=0;$('songSearch').oninput=filterCommunity;
+  for(const k of detailKeys)$('by-'+k).onchange=filterCommunity;
+ }
+ if(listenList.length){pickSong(libraryChoice);const el=all('.songName')[libraryChoice];if(el)$('songList').scrollTop=el.offsetTop-all('.songName')[0].offsetTop}
+ else $('songDetail').textContent='No contributions yet. Use Projects to prepare the first.';
+ $('modal').scrollTop=0
 }
 function pickSong(i){
  stopAudition();libraryChoice=i;
+ if($('songSearch')&&all('.songName')[i]?.hidden){resetFilters()}
  const entry=listenList[i],q=listenBase=entry.build();sourceMode=true;
  all('.songName').forEach((el,j)=>el.classList.toggle('on',i===j));
  listenScales=tuningOptions(p);
@@ -65,12 +73,14 @@ function pickSong(i){
  if(p.scale===q.scale&&q.tune.join()===p.tune.join())start=listenScales.findIndex(s=>s.name===(q.scale==='Shur'?'Hijaz':'Shur'));
  $('songDetail').innerHTML=`<div class="songInfo"><div class="tiny">${esc(entry.cat)} · ${order(q).length*2} bars · ${q.bpm} BPM · ${q.meter}</div>
  <h2>${esc(q.name)}</h2><p>${esc(entry.info)}</p></div>
+ ${entry.credit?collectionDetails(q):entry.versionId?plain('edition','Versions, favourites & links'):''}
  <div class="listenLine"><span id="listenProgress"></span></div>
  <div class="row">${btn('audition','play','Listen or stop','primary','Listen').replace('<button','<button id="auditionPlay"')}<span id="nowHearing"></span></div>
  <div class="row" id="compare">${plain('sourceTune','A · Starting scale')}${plain('targetTune','B · New scale')}</div>
  ${row(select('Root','listenRoot',roots,q.root),tuningSelect('listenScale',listenScales,start))}
  <div class="tiny" id="comparisonNote"></div>
- ${primary('loadSong','Open in studio')}`;
+ ${primary('loadSong',entry.credit?'Edit a private copy':'Open in studio')}
+ ${entry.credit?communityCredits(q):''}`;
  $('listenScale').onchange=$('listenRoot').onchange=()=>compareSong(false);
  compareSong(true)
 }
@@ -88,5 +98,9 @@ function auditionSong(){
 }
 function loadSong(){
  const q=copy(sourceMode?listenBase:listenTuned.q);
+ if(q.contribution){
+  stopAudition();
+  return confirmBox('Edit a private copy?', 'This replaces your draft. Undo restores it until reload. The source version stays intact. After editing, choose Projects → Prepare a contribution.', 'Edit copy',()=>{mode=1;loadProject(q)})
+ }
  stopAudition();mode=1;loadProject(q)
 }

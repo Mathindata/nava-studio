@@ -1,4 +1,11 @@
 const actions={
+ community:()=>songMenu(communityTab),edition:()=>openVersion(listenList[libraryChoice].versionId),
+ star:toggleStar,shelfView:setShelf,resetFilters,artist:showProfile,visit:i=>songMenu(communityTab,i),
+ backVersion:()=>songMenu(communityTab,libraryChoice),copyVersion,versions:compareVersions,
+ moveBar:i=>{pairBar+=i;drawPair()},side:playSide,suggest:suggestCorrections,loopSuggestion:toggleMeasure,
+ saveNotes:()=>correctionOutput('save'),exportNotes:()=>correctionOutput('file'),prepareIssue:()=>correctionOutput('issue'),
+ contribute:versionMenu,personalVersion:()=>contributionForm(false),publicVersion:()=>contributionForm(true),
+ localFiles:()=>$('localVersions').click(),clearLocal:()=>{localVersions=[];songMenu(categories.indexOf('Community'),0)},versionDownload:()=>downloadVersion(listenBase),
  compare:compareDemo, demoStart:startComparison, demoSwitch:chooseSide, demoOpen:editComparison, demoShare:shareComparison,
  songs:()=>songMenu(libraryTab,libraryChoice),genre:i=>songMenu(i,0),songPick:pickSong,audition:auditionSong,sourceTune:()=>compareSong(true),targetTune:()=>compareSong(false),loadSong,
  kit:rhythmVoice,newTune:()=>startTune(),saveTune,forgetTune,addDegree:()=>resizeTune(1),dropDegree:()=>resizeTune(-1),listenPhrase:()=>listenTuning(true),
@@ -37,15 +44,16 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(b){
   let [a,...args]=b.dataset.a.split(':');
   if(playing&&mode&&!['play','stop','loop','mode','mute','solo','tool'].includes(a))stop(true);
-  if(!['preview','tapPad','kitDemo','sourceTune','targetTune','audition','demoStart','demoSwitch','demoShare'].includes(a))silencePreview();
+  if(!['preview','tapPad','kitDemo','sourceTune','targetTune','audition','demoStart','demoSwitch','demoShare','side','loopSuggestion','saveNotes','exportNotes','prepareIssue','star','copyVersion','versionDownload'].includes(a))silencePreview();
   if(Object.hasOwn(actions,a))actions[a](...args.map(Number));return
  }
- if(e.target.closest('input,select'))return;
+ if(e.target.closest('input,select,textarea'))return;
  let layer=e.target.closest('[data-layer]'),clip=e.target.closest('[data-clip]');
  if(layer)selectLayer(+layer.dataset.layer);
  if(clip){let i=+clip.dataset.clip;choose(p.seq[i][0],i)}
 });
 $('modal').addEventListener('close',silencePreview);
+$('localVersions').onchange=openLocalVersions;
 $('file').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;e.target.value='';
  try{
@@ -78,5 +86,5 @@ document.addEventListener('keydown',e=>{
 });
 all('[data-i]').forEach(el=>{if(!el.textContent)el.classList.add('iconOnly');el.insertAdjacentHTML('afterbegin',icon(el.dataset.i))});
 draw();
-if(location.hash==='#compare')compareDemo();
-window.addEventListener('hashchange',()=>{if(location.hash==='#compare'&&!$('modal').open)compareDemo()});
+routeLibrary();
+window.addEventListener('hashchange',routeLibrary);
