@@ -237,6 +237,20 @@ main.wrap{grid-template-columns:minmax(0,1fr)}
 #body #message input{width:100%}
 @media(max-width:1100px){.head .compareBtn{font-size:0;gap:0;width:34px}#saved{display:none}}
 @media(max-width:455px){.head button[data-a="help"]{display:none}.head #project{max-width:26vw}.head .brand{font-size:0;gap:0}.head .line{display:none}}
+#body .shareIntro,.creditCard{background:#f3f0ff;color:#493879;border-radius:12px;padding:12px 14px;line-height:1.5;font-size:14px;overflow-wrap:anywhere}
+#body .consent{display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+#body .consent input{width:18px;height:18px;flex:none;margin:2px 0}
+#body .creditCard summary{font-weight:650;cursor:pointer}
+#body .creditCard p{font-size:14px;margin:8px 0}
+.creditCard ol{margin:4px 0;padding-left:18px}
+.creditCard small{display:block;color:#605e77}
+.creditCard li+li{margin-top:8px}
+#body .related{display:grid;gap:5px;min-width:0}
+#body .related button{white-space:normal;font-size:14px;overflow-wrap:anywhere;flex-wrap:wrap;max-width:100%}
+#body .songName small{display:block;font-weight:400;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+#body .songName{text-align:left;min-width:0}
+#body .songName[hidden],#body #songDetail[hidden],#body #noResults[hidden]{display:none}
+#songSearch{width:100%}
 </style></head><body>
 <header><div class="head wrap">
 <div class="brand"><svg viewBox="0 0 40 36" width="39" height="36" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"><path d="M3 15v7M10 9v18M17 4v27M24 11v14M31 7v21M38 15v6"/></svg>Nava</div>
@@ -254,8 +268,10 @@ main.wrap{grid-template-columns:minmax(0,1fr)}
 <section class="panel arrange"><div class="row"><h2>Arrangement</h2><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
 </main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><div class="space"></div><button data-a="close" data-i="close" title="Close"></button></div><div id="body"></div></dialog>
-<input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
+<input type="file" id="localVersions" accept=".json" multiple hidden><input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
 <script>'use strict';
+const communitySongs=JSON.parse("[{\"format\":\"Nava1\",\"name\":\"Tehran at Dusk \u00b7 Major\",\"root\":2,\"scale\":\"Major\",\"tune\":[0,200,400,500,700,900,1100],\"bpm\":104,\"meter\":\"4/4\",\"swing\":0,\"master\":78,\"tracks\":[{\"v\":\"Santur\",\"oct\":0,\"vol\":81,\"pan\":6,\"mute\":false,\"solo\":false,\"color\":0},{\"v\":\"Soft Piano\",\"oct\":0,\"vol\":60,\"pan\":-21,\"mute\":false,\"solo\":false,\"color\":1},{\"v\":\"Warm Bass\",\"oct\":-1,\"vol\":72,\"pan\":0,\"mute\":false,\"solo\":false,\"color\":2},{\"v\":\"Tombak + Daf\",\"oct\":0,\"vol\":69,\"pan\":10,\"mute\":false,\"solo\":false,\"color\":3}],\"patterns\":[{\"name\":\"Pattern A\",\"notes\":[[[0,7,2,102],[2,9,2,83],[4,11,3,102],[7,10,1,83],[8,9,2,102],[10,8,1,83],[11,9,1,83],[12,11,2,102],[14,12,2,83],[16,14,3,102],[19,13,1,83],[20,11,2,102],[22,12,1,83],[23,11,1,83],[24,9,3,102],[27,8,1,83],[28,7,4,102]],[[0,4,4,75],[4,2,3,67],[6,4,2,64],[8,7,4,75],[12,5,3,67],[14,7,2,64],[16,6,4,75],[20,4,3,67],[22,6,2,64],[24,4,4,75],[28,2,3,67],[30,4,2,64]],[[0,0,5,98],[6,0,2,77],[8,3,5,98],[14,3,2,77],[16,2,5,98],[22,2,2,77],[24,0,5,98],[30,0,2,77]],[[0,0,1,105],[3,1,1,89],[4,5,1,46],[6,1,1,89],[8,0,1,105],[12,1,1,89],[14,2,1,55],[15,1,1,89],[16,0,1,105],[19,1,1,89],[20,5,1,46],[22,1,1,89],[24,0,1,105],[28,1,1,89],[30,2,1,55],[31,1,1,89],[0,3,1,75],[8,4,1,62],[16,3,1,75],[24,4,1,62]]]}],\"seq\":[[0,1]],\"contribution\":{\"id\":\"example-major\",\"visibility\":\"private\",\"workId\":\"example-major\",\"parentId\":null,\"workTitle\":\"Tehran at Dusk \u00b7 Major\",\"composer\":\"Nava Studio\",\"contributor\":\"Nava demo\",\"kind\":\"Original\",\"changes\":\"D major reference for the listening demo.\",\"basis\":\"Practice\",\"source\":\"Built-in two-bar comparison exercise\",\"terms\":\"Practice only\"}},{\"format\":\"Nava1\",\"name\":\"Tehran at Dusk \u00b7 Shur\",\"root\":2,\"scale\":\"Shur\",\"tune\":[0,150,300,500,700,800,1000],\"bpm\":104,\"meter\":\"4/4\",\"swing\":0,\"master\":78,\"tracks\":[{\"v\":\"Santur\",\"oct\":0,\"vol\":81,\"pan\":6,\"mute\":false,\"solo\":false,\"color\":0},{\"v\":\"Soft Piano\",\"oct\":0,\"vol\":60,\"pan\":-21,\"mute\":false,\"solo\":false,\"color\":1},{\"v\":\"Warm Bass\",\"oct\":-1,\"vol\":72,\"pan\":0,\"mute\":false,\"solo\":false,\"color\":2},{\"v\":\"Tombak + Daf\",\"oct\":0,\"vol\":69,\"pan\":10,\"mute\":false,\"solo\":false,\"color\":3}],\"patterns\":[{\"name\":\"Pattern A\",\"notes\":[[[0,7,2,102],[2,9,2,83],[4,11,3,102],[7,10,1,83],[8,9,2,102],[10,8,1,83],[11,9,1,83],[12,11,2,102],[14,12,2,83],[16,14,3,102],[19,13,1,83],[20,11,2,102],[22,12,1,83],[23,11,1,83],[24,9,3,102],[27,8,1,83],[28,7,4,102]],[[0,4,4,75],[4,2,3,67],[6,4,2,64],[8,7,4,75],[12,5,3,67],[14,7,2,64],[16,6,4,75],[20,4,3,67],[22,6,2,64],[24,4,4,75],[28,2,3,67],[30,4,2,64]],[[0,0,5,98],[6,0,2,77],[8,3,5,98],[14,3,2,77],[16,2,5,98],[22,2,2,77],[24,0,5,98],[30,0,2,77]],[[0,0,1,105],[3,1,1,89],[4,5,1,46],[6,1,1,89],[8,0,1,105],[12,1,1,89],[14,2,1,55],[15,1,1,89],[16,0,1,105],[19,1,1,89],[20,5,1,46],[22,1,1,89],[24,0,1,105],[28,1,1,89],[30,2,1,55],[31,1,1,89],[0,3,1,75],[8,4,1,62],[16,3,1,75],[24,4,1,62]]]}],\"seq\":[[0,1]],\"contribution\":{\"id\":\"example-shur\",\"visibility\":\"private\",\"workId\":\"example-major\",\"parentId\":\"example-major\",\"workTitle\":\"Tehran at Dusk \u00b7 Major\",\"composer\":\"Nava Studio\",\"contributor\":\"Nava demo\",\"kind\":\"Remix\",\"changes\":\"Same two bars with a Shur tuning preset.\",\"basis\":\"Practice\",\"source\":\"Built-in two-bar comparison exercise\",\"terms\":\"Practice only\"}}]");
+'use strict';
 // Each note is [sixteenth, scale index or drum lane, length, velocity].
 const families={
   'Iranian · Dastgāh & āvāz': {
@@ -1119,8 +1135,8 @@ function rename(key){
  change(()=>obj.name=s)
  },key==='project'?row(plain('files','Projects'),plain('new','New song')):'');$('titleInput').select()
 }
-function download(blob,ext){
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name()+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+function download(blob,ext,basename=name()){
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=basename+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 function jsonFile(){download(new Blob([JSON.stringify(p,null,2)],{type:'application/json'}),'.nava.json');closeModal()}
 function files(){
@@ -1128,10 +1144,11 @@ function files(){
  modal('Projects',sub('This browser autosaves one draft. Save a snapshot here or download an editable file to move between computers.')+
  row(plain('new','New song'),plain('demo','Load demo'))+
  item('save','folder','Save snapshot',p.name+' · this browser')+item('json','download','Download project','Nava JSON · includes all patterns and layers')+
+ item('contribute','notes','Prepare a contribution','Optional · add credits and download a separate file')+
  item('open','folder','Open project or import MIDI','Nava JSON · MIDI type 0 or 1')+(items.length?list(items.map((a,i)=>item('load:'+i,'notes',a.p.name,a.date)+btn('forget:'+i,'trash','Delete snapshot','danger small'))):''))
 }
 function loadProject(q){
- try{validate(q)}catch{return toast('This file is not a valid Nava project.')}
+ try{q=workingScore(q)}catch{return toast('This file is not a valid Nava project.')}
  change(()=>{p=copy(q);resetView()},'Project loaded · Undo to restore previous draft')
 }
 function storeProject(){
@@ -1454,6 +1471,192 @@ function rhythmVoice(){
  }
 }
 
+// A public version is a normal Nava1 score with one optional metadata object.
+// A working copy stores provenance in basedOn, never a reusable public ID.
+const versionKinds=['Original','Transcription','Correction','Remix'];
+const sourceTypes=['Own composition','Public domain','Licensed or authorized'];
+const validID=s=>typeof s==='string'&&/^[a-z0-9][a-z0-9-]{7,63}$/.test(s);
+function requireSong(condition,message){
+ if(!condition)throw Error(message||'Invalid contribution.');
+}
+function shortText(value,max=48){
+ return typeof value==='string'&&value.trim()!==''&&value.length<=max&&!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/.test(value)
+}
+function exactFields(x,keys){
+ requireSong(x&&Object.keys(x).length===keys.split(' ').length&&keys.split(' ').every(k=>Object.hasOwn(x,k)),'Unexpected or missing fields.')
+}
+function checkCredit(c){
+ exactFields(c,'id workId parentId workTitle composer contributor kind changes basis source terms visibility');
+ requireSong(c.visibility==='private'||c.visibility==='submission','Missing sharing preference.');
+ requireSong(validID(c.id)&&validID(c.workId)&&versionKinds.includes(c.kind),'Invalid version ID or type.');
+ requireSong([c.workTitle,c.composer,c.contributor].every(v=>shortText(v)),'Enter the work title, composer and contributor.');
+ requireSong(shortText(c.changes,180),'Describe this version.');
+ requireSong((sourceTypes.includes(c.basis)||c.visibility==='private'&&['Practice','Unverified'].includes(c.basis))&&shortText(c.source,240)&&shortText(c.terms,240),'Provide source details and reuse terms.');
+ if(c.parentId===null){
+  requireSong(c.workId===c.id&&['Original','Transcription'].includes(c.kind),'Start with an original or transcription.');
+ }else{
+  requireSong(validID(c.parentId)&&c.id!==c.workId&&c.id!==c.parentId&&['Correction','Remix'].includes(c.kind),'Invalid parent version.')
+ }
+ return c
+}
+function checkVersion(q){
+ exactFields(q,'format name root scale tune bpm meter swing master tracks patterns seq contribution');
+ validate(q);checkCredit(q.contribution);
+ requireSong(shortText(q.name)&&shortText(q.scale),'Check title and scale name.');
+ for(const t of q.tracks){
+  exactFields(t,'v oct vol pan mute solo color');
+  requireSong(typeof t.v==='string','Invalid instrument.')
+ }
+ for(const pattern of q.patterns){
+  exactFields(pattern,'name notes');requireSong(shortText(pattern.name),'Check pattern names.')
+ }
+ requireSong(new TextEncoder().encode(JSON.stringify(q)).length<=512000,'Keep contributions below 512 KB.');
+ requireSong(q.master&&order(q).some(i=>q.patterns[i].notes.some((ns,j)=>ns.length&&q.tracks[j].vol&&audible(q,q.tracks[j]))),'The arrangement needs audible notes.');
+ return q
+}
+function checkCatalog(rows,mode='songs'){
+ const byID=new Map();
+ for(const q of rows){
+  const c=checkVersion(q).contribution;
+  if(mode==='songs')requireSong(c.visibility==='submission','Only opt-in submissions belong in songs.');
+  if(mode==='examples')requireSong(c.basis==='Practice'&&c.visibility==='private','Expected practice examples.');
+  requireSong(!byID.has(c.id),'Duplicate version ID.');byID.set(c.id,c)
+ }
+ for(const c of byID.values()){
+  const seen=new Set([c.id]);let current=c;
+  while(current.parentId!==null){
+   current=byID.get(current.parentId);
+   requireSong(current&&!seen.has(current.id),'Missing or circular parent.');
+   requireSong(c.visibility==='private'||current.visibility==='submission','Private parents cannot be published.');
+   requireSong(['workId','workTitle','composer','basis','source'].every(k=>current[k]===c[k]),'The original work and credits must match the parent.');
+   seen.add(current.id)
+  }
+ }
+ return rows
+}
+function workingScore(q){
+ let result=copy(validate(q));
+ if(Object.hasOwn(result,'contribution')){
+  checkVersion(result);result.basedOn=result.contribution;delete result.contribution
+ }
+ if(Object.hasOwn(result,'basedOn'))checkCredit(result.basedOn);
+ return result
+}
+function versionFile(project,values,id){
+ const q=workingScore(project),parent=q.basedOn;
+ delete q.basedOn;
+ q.name=values.title;
+ q.contribution={
+  id,visibility:values.visibility??'private',workId:parent?.workId??id,parentId:parent?.id??null,
+  workTitle:parent?.workTitle??values.title,composer:parent?.composer??values.composer,
+  contributor:values.contributor,kind:values.kind,changes:values.changes,
+  basis:parent?.basis??values.basis,source:parent?.source??values.source,terms:values.terms
+ };
+ return checkVersion(q)
+}
+function newVersionID(){
+ const random=crypto.getRandomValues(new Uint8Array(12));
+ return 'v-'+Array.from(random,x=>x.toString(16).padStart(2,'0')).join('')
+}
+function contributionForm(publicMode=false){
+ let base;
+ try{base=workingScore(p).basedOn}catch(err){return toast(err.message)}
+ const privateParent=base?.visibility==='private';
+ publicMode=publicMode===true&&!privateParent;
+ const practice=!publicMode;
+ const kinds=base?versionKinds.slice(2):versionKinds.slice(0,2);
+ const longField=(label,id,max)=>'<label>'+label+'<input type="text" id="'+id+'" maxlength="'+max+'"></label>';
+ form(practice?'Save a credited version':'Prepare a public submission',
+  '<div class="shareIntro">Download only. Nothing is uploaded. All notes, pattern names, muted layers and the credits below go into this file.</div>'+
+  (base?'<div class="creditCard">Based on <bdi>'+esc(base.workTitle)+'</bdi> · '+esc(base.composer)+'<br>Previous version by '+esc(base.contributor)+'<br>'+esc(base.terms)+'</div>':'')+
+  (privateParent?sub('This version comes from a private file. Its descendants stay private.'):sub(practice?'Private version · use it in your local library.':'Public submission · review credits and permissions before posting.'))+
+  field('Version title','shareTitle',p.name)+row(field('Your public name or alias','alias',''),select('Contribution','versionKind',kinds,base?1:0))+
+  (base?'':field('Composer or original creator','writer','')+(practice?'':select('Source rights','basis',['Choose a basis…',...sourceTypes],0))+longField(practice?'Source or edition (optional)':'Source, edition or permission reference','citation',240))+
+  longField('What did you enter or change?','edits',180)+
+  (practice?'':longField('Terms allowing public sharing, corrections and remixes','permission',240)+
+  '<label class="consent"><input type="checkbox" id="consent"><span>I want to share this version. I have permission for publication and further adaptations under the stated terms.</span></label>'),
+  practice?'Download private version':'Download contribution',()=>{
+   try{
+    if(!practice&&!$('consent').checked)return toast('Confirm permission or use Projects → Download project for a private file.');
+    const val=id=>$(id)?.value.trim()||'';
+    const q=versionFile(p,{title:val('shareTitle'),contributor:val('alias'),kind:kinds[+$('versionKind').value],
+     visibility:practice?'private':'submission',composer:val('writer'),basis:practice?'Unverified':sourceTypes[Number(val('basis'))-1],source:val('citation')||(practice?'Unspecified':''),changes:val('edits'),
+     terms:practice?'Private copy only':val('permission')},newVersionID());
+    downloadVersion(q);
+    modal('File prepared',sub('Your draft is unchanged. Nothing was sent. You can inspect the downloaded JSON before sharing.')+
+      (practice?sub('Choose Songs → Community → Add local files to preview the version. Keep the file and its parent versions together.'):
+      sub('For public review, fork the repository, add only the downloaded file to the songs folder and open a pull request. The fork and request are public immediately, even before approval.')+
+      '<a class="reportLink" target="_blank" rel="noopener noreferrer" href="https://github.com/Mathindata/nava-studio">Open the repository</a>')+plain('close','Done'))
+   }catch(err){toast(err.message)}
+  },plain('files','Back to Projects'))
+}
+function downloadVersion(q){
+ download(new Blob([JSON.stringify(q)+'\n'],{type:'application/json'}),'.nava.json',q.contribution.id)
+}
+function byVersion(id){return availableVersions().find(q=>q.contribution.id===id)}
+function communityCredits(q){
+ const c=q.contribution,chain=[];let prev=c;
+ while(prev){
+  chain.unshift(esc(prev.kind)+' · <bdi>'+esc(prev.contributor)+'</bdi><br>'+esc(prev.changes)+'<br><small>'+esc(prev.terms)+'</small>');
+  prev=byVersion(prev.parentId)?.contribution
+ }
+ const related=listenList.map((s,i)=>s.credit?.workId===c.workId&&s.credit.id!==c.id?
+   btn('songPick:'+i,'','Hear '+s.name,'border','<bdi>'+esc(s.name)+'</bdi> · '+esc(s.credit.contributor)):'').join('');
+ return '<details class="creditCard"><summary>Credits and source · '+chain.length+' '+(chain.length===1?'version':'versions')+'</summary><p>'+esc(c.workTitle)+' · '+esc(c.composer)+'<br>'+esc(c.basis)+' · '+esc(c.source)+'</p><ol><li>'+chain.join('</li><li>')+'</li></ol></details>'+
+  (related?'<div class="related"><span class="tiny">Other versions</span>'+related+'</div>':'')+plain('versionDownload','Download this source version')
+}
+function communityEntry(q){
+ const c=q.contribution;
+ return {name:q.name,cat:'Community',scale:q.scale,credit:c,info:(communitySongs.includes(q)?(c.basis==='Practice'?'Example · ':''):'Local preview · ')+c.kind+' by '+c.contributor+' · '+c.changes,build:()=>copy(q)}
+}
+function filterCommunity(){
+ const value=$('songSearch').value.toLowerCase().trim();
+ let first=-1;
+ all('.songName').forEach((b,i)=>{
+  const s=listenList[i],c=s.credit;
+  b.hidden=![s.name,c.workTitle,c.contributor,c.composer,s.scale,c.kind].join(' ').toLowerCase().includes(value);
+  if(!b.hidden&&first===-1)first=i
+ });
+ $('songDetail').hidden=first===-1;$('noResults').hidden=first!==-1;
+ if(first===-1)stopAudition();
+ else if(all('.songName')[libraryChoice].hidden)pickSong(first)
+}
+
+let localVersions=[];
+function availableVersions(){return [...localVersions,...communitySongs]}
+function combineVersions(current,additions){
+ const known=new Map(current.map(q=>[q.contribution.id,q]));
+ for(const q of additions){
+  checkVersion(q);
+  const id=q.contribution.id;
+  if(known.has(id))requireSong(JSON.stringify(q)===JSON.stringify(known.get(id)),'This version ID already has a different score. Export a new version.');
+  else known.set(id,q)
+ }
+ checkCatalog([...known.values()],'local');
+ return [...known.values()].filter(q=>!current.includes(q))
+}
+async function openLocalVersions(e){
+ const files=Array.from(e.target.files);e.target.value='';
+ if(!files.length)return;
+ try{
+  requireSong(files.length<=50&&files.every(f=>f.size<=512000)&&files.reduce((n,f)=>n+f.size,0)<=5000000,'Choose up to 50 versions, 512 KB each and 5 MB total.');
+  const rows=await Promise.all(files.map(async f=>JSON.parse(await f.text())));
+  const additions=combineVersions(availableVersions(),rows);
+  requireSong(additions.length+localVersions.length<=100,'Clear local previews before loading more than 100 files.');
+  localVersions.unshift(...additions);
+  songMenu(categories.indexOf('Community'),0);
+  toast(additions.length?counted(additions.length,'local version')+' loaded for this tab.':'Already in this library.')
+ }catch(err){toast(err instanceof SyntaxError?'Select credited Nava JSON files.':err.message+' Select credited versions together with their parents.')}
+}
+function versionMenu(){
+ const canSubmit=p.basedOn?.visibility!=='private';
+ modal('Prepare a contribution',
+  sub('Your ordinary project stays private. Save a version with credits, or prepare a file for public review.')+
+  item('personalVersion','folder','Private version','Save credits and compare local versions without publishing.')+
+  (canSubmit?item('publicVersion','notes','Public submission','For music you can share and adapt. You decide when to submit it.'):
+   sub('This copy has a private parent. Only private versions are available.'))+plain('files','Back to Projects'))
+}
+
 // The audition transport is isolated from the editor. Changes affect upcoming
 // attacks while the time position and rhythm remain fixed.
 let audition=null,libraryTab=0,libraryChoice=0,listenBase,listenTuned,listenList,listenScales,sourceMode=false;
@@ -1497,23 +1700,28 @@ function listenEntries(){
  for(let x of read(projects,[])){
   try{validate(x.p);a.push({name:x.p.name,cat:'My songs',info:'Saved snapshot · '+x.date,build:()=>copy(x.p)})}catch{}
  }
- return a
+ return a.concat(availableVersions().map(communityEntry))
 }
-const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs'];
+const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community'];
 function songMenu(tab=libraryTab,id=0){
  stop(true);silencePreview();libraryTab=tab;libraryChoice=id;
  listenList=listenEntries().filter(x=>x.cat===categories[tab]);
  if(id>=listenList.length)libraryChoice=0;
  modal('Song library',
  '<div id="genres">'+categories.map((k,j)=>btn('genre:'+j,'',k,tab===j?'on':'',k)).join('')+'</div>'+
+ (categories[tab]==='Community'?row(plain('localFiles','Add local files'),localVersions.length?plain('clearLocal','Clear local previews'):'')+
+ '<span class="tiny">Credited files stay in this tab until reload. Include parent versions. Nothing is uploaded.</span><input type="search" id="songSearch" aria-label="Search community" placeholder="Search title, credit, composer or scale"><p id="noResults" hidden>No matching songs.</p>':'')+
  '<div class="songGrid"><div id="songList"></div><div id="songDetail"></div></div>'+
  '<div class="row shelfFoot"><span class="tiny">Previewing leaves your current draft unchanged.</span>'+btn('open','folder','Import MIDI or project','border','Import MIDI')+'</div>');
  $('modal').classList.add('libraryOpen');
- $('songList').innerHTML=listenList.map((s,i)=>btn('songPick:'+i,tab===5?'wave':'notes',s.name,'songName','<span class="cut">'+esc(s.name)+'</span>')).join('');
- pickSong(libraryChoice)
+ $('songList').innerHTML=listenList.map((s,i)=>btn('songPick:'+i,tab===5?'wave':'notes',s.name,'songName','<span class="cut">'+esc(s.name)+(s.credit?'<small>'+esc(s.credit.kind)+' · '+esc(s.credit.contributor)+'</small>':'')+'</span>')).join('');
+ if($('songSearch'))$('songSearch').oninput=filterCommunity;
+ if(listenList.length)pickSong(libraryChoice);
+ else $('songDetail').textContent='No contributions yet. Use Projects to prepare the first.'
 }
 function pickSong(i){
  stopAudition();libraryChoice=i;
+ if($('songSearch')&&all('.songName')[i]?.hidden){$('songSearch').value='';all('.songName').forEach(el=>el.hidden=false)}
  const entry=listenList[i],q=listenBase=entry.build();sourceMode=true;
  all('.songName').forEach((el,j)=>el.classList.toggle('on',i===j));
  listenScales=tuningOptions(p);
@@ -1521,12 +1729,13 @@ function pickSong(i){
  if(p.scale===q.scale&&q.tune.join()===p.tune.join())start=listenScales.findIndex(s=>s.name===(q.scale==='Shur'?'Hijaz':'Shur'));
  $('songDetail').innerHTML=`<div class="songInfo"><div class="tiny">${esc(entry.cat)} · ${order(q).length*2} bars · ${q.bpm} BPM · ${q.meter}</div>
  <h2>${esc(q.name)}</h2><p>${esc(entry.info)}</p></div>
+ ${entry.credit?communityCredits(q):''}
  <div class="listenLine"><span id="listenProgress"></span></div>
  <div class="row">${btn('audition','play','Listen or stop','primary','Listen').replace('<button','<button id="auditionPlay"')}<span id="nowHearing"></span></div>
  <div class="row" id="compare">${plain('sourceTune','A · Starting scale')}${plain('targetTune','B · New scale')}</div>
  ${row(select('Root','listenRoot',roots,q.root),tuningSelect('listenScale',listenScales,start))}
  <div class="tiny" id="comparisonNote"></div>
- ${primary('loadSong','Open in studio')}`;
+ ${primary('loadSong',entry.credit?'Edit a private copy':'Open in studio')}`;
  $('listenScale').onchange=$('listenRoot').onchange=()=>compareSong(false);
  compareSong(true)
 }
@@ -1544,6 +1753,10 @@ function auditionSong(){
 }
 function loadSong(){
  const q=copy(sourceMode?listenBase:listenTuned.q);
+ if(q.contribution){
+  stopAudition();
+  return confirmBox('Edit a private copy?', 'This replaces your draft. Undo restores it until reload. The source version stays intact. After editing, choose Projects → Prepare a contribution.', 'Edit copy',()=>{mode=1;loadProject(q)})
+ }
  stopAudition();mode=1;loadProject(q)
 }
 
@@ -1611,6 +1824,8 @@ async function shareComparison(){
 }
 
 const actions={
+ contribute:versionMenu,personalVersion:()=>contributionForm(false),publicVersion:()=>contributionForm(true),
+ localFiles:()=>$('localVersions').click(),clearLocal:()=>{localVersions=[];songMenu(categories.indexOf('Community'),0)},versionDownload:()=>downloadVersion(listenBase),
  compare:compareDemo, demoStart:startComparison, demoSwitch:chooseSide, demoOpen:editComparison, demoShare:shareComparison,
  songs:()=>songMenu(libraryTab,libraryChoice),genre:i=>songMenu(i,0),songPick:pickSong,audition:auditionSong,sourceTune:()=>compareSong(true),targetTune:()=>compareSong(false),loadSong,
  kit:rhythmVoice,newTune:()=>startTune(),saveTune,forgetTune,addDegree:()=>resizeTune(1),dropDegree:()=>resizeTune(-1),listenPhrase:()=>listenTuning(true),
@@ -1658,6 +1873,7 @@ document.addEventListener('click',e=>{
  if(clip){let i=+clip.dataset.clip;choose(p.seq[i][0],i)}
 });
 $('modal').addEventListener('close',silencePreview);
+$('localVersions').onchange=openLocalVersions;
 $('file').onchange=async e=>{
  let f=e.target.files[0];if(!f)return;e.target.value='';
  try{
