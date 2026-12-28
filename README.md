@@ -1,5 +1,9 @@
-# Nava Studio
+# Nava Studio 3
 
+[Browse community arrangements](https://mathindata.github.io/nava-studio/#community) · [Featured versions](https://mathindata.github.io/nava-studio/#featured) · [Contribution guide](CONTRIBUTING.md)
+
+Star arrangements, visit contributor profiles and compare two versions bar by bar. The starter library contains studio examples. Send a correction as a file or prepare a public GitHub issue for review. Published arrangements have individual links. Favourites and saved suggestion drafts stay in your browser.
+ 
 [Hear one melody in two tunings](https://mathindata.github.io/nava-studio/#compare) · [Open the editor](https://mathindata.github.io/nava-studio/) · [Read the guide](GUIDE.md)
 
 Nava is a browser sequencer for exploring how a melody changes when the intervals between its notes change. The comparison plays two bars of *Tehran at Dusk*, first in D major and then in a Shur tuning. Listen to the short note before the last D. In the second pass it lands a quarter tone lower.
@@ -34,6 +38,7 @@ node tests.cjs
 
 Edit files in `src/` and commit the rebuilt `index.html` with them. The build inlines the HTML, CSS and JavaScript. No npm packages are required. GitHub Pages serves the root of main.
 
+- **community.js** handles credited versions and local imports. **discover.js** handles browsing, version comparison and annotations. **catalog.cjs** validates entries and editorial records.
 - **music.js** defines pitches, patterns and meter changes. **tuning.js** manages custom scales.
 - **audio.js** and **percussion.js** implement synthesis and export. **import.js** reads MIDI.
 - **repertoire.js** and **ideas.js** provide example material. **listen.js** and **compare.js** handle auditions.

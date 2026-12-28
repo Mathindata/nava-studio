@@ -1,9 +1,45 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
-const modules=['music','audio','import','percussion','repertoire','compare'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
+const modules=['music','audio','import','percussion','repertoire','compare','community'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
 new vm.Script(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]);
 const run=vm.runInNewContext(modules+'\n('+suite.toString()+')()', {assert,console,TextEncoder,TextDecoder,Blob});
 run.catch(e=>{console.error(e);process.exitCode=1});
 async function suite(){
+ // Example hierarchy uses the in-app comparison. No additional repertoire is needed.
+ let [testMajor,testShur]=demoPair();
+ const initial={title:'Sample score',composer:'Example',contributor:'Editor A',kind:'Original',
+   changes:'First pass',basis:'Own composition',source:'Test fixture',terms:'Test only',visibility:'submission'};
+ const first=versionFile(testMajor,initial,'version-a');
+ const corrected=versionFile(workingScore(first),{...initial,contributor:'Editor B',kind:'Correction',changes:'Recheck articulation'},'version-b');
+ const draft=workingScore(corrected);
+ const mix=versionFile(retune(draft,'Shur',scales.Shur,2).q,{...initial,title:'Another tuning',contributor:'Editor C',kind:'Remix'},'version-c');
+ assert.equal(mix.contribution.workId,'version-a');
+ assert.equal(mix.contribution.parentId,'version-b');
+ assert.equal(mix.contribution.workTitle,'Sample score');
+ assert.equal(first.scale,'Major');assert.equal(mix.scale,'Shur');
+ assert(!Object.hasOwn(draft,'contribution'));assert.equal(draft.basedOn.contributor,'Editor B');
+ assert.deepEqual(workingScore(testMajor),testMajor);
+ assert.equal(checkCatalog([mix,first,corrected]).length,3);
+ assert.throws(()=>checkCatalog([first,mix]),/Missing/);
+ assert.throws(()=>checkCatalog([first,first]),/Duplicate/);
+ const looped=copy(corrected);looped.contribution.parentId='version-c';
+ assert.throws(()=>checkCatalog([first,looped,mix]),/circular/);
+ let changed=copy(corrected);changed.contribution.composer='Someone else';
+ assert.throws(()=>checkCatalog([first,changed]),/credits/);
+ changed=copy(first);changed.notes='other data';assert.throws(()=>checkVersion(changed),/Unexpected/);
+ changed=copy(first);changed.contribution.contributor='';assert.throws(()=>checkVersion(changed));
+ changed=copy(first);changed.patterns[0].notes[0][0][3]=130;assert.throws(()=>checkVersion(changed));
+ const hidden=versionFile(testMajor,{...initial,basis:'Unverified',visibility:'private'},'personal-a');
+ const privateMix=versionFile(workingScore(hidden),{...initial,kind:'Remix',visibility:'private'},'personal-b');
+ assert.throws(()=>checkCatalog([hidden]),/opt-in/);
+ assert.equal(combineVersions([],[privateMix,hidden]).length,2);
+ assert.equal(combineVersions([first],[copy(first)]).length,0);
+ changed=copy(first);changed.name='Conflict';assert.throws(()=>combineVersions([first],[changed]),/different score/);
+ assert.throws(()=>combineVersions([first],[mix]),/Missing/);
+ changed=copy(first);changed.contribution.visibility='private';
+ assert.throws(()=>combineVersions([changed],[corrected]),/Private parents/);
+ assert.equal(combineVersions([first,corrected],[mix]).length,1);
+ console.log('PASS · private import, public validation, correction and remix ancestry, duplicate, cycle, metadata, privacy and invalid-score checks');
+
  const [aDemo,bDemo]=demoPair().map(q=>validate(q));
  assert.equal(aDemo.scale,'Major');assert.equal(bDemo.scale,'Shur');
  for (let key of ['bpm','seq','meter','root','patterns','tracks'])assert.deepEqual(aDemo[key],bDemo[key]);
@@ -81,3 +117,48 @@ async function suite(){
  console.log('PASS · '+songs.length+' pieces, '+nTests+' scale conversions, 6 percussion presets, MIDI mapping and six distinct drum buffers at 44.1 and 48 kHz');
  console.log('PASS · syntax, demo, 32 scales, 100 meter conversions, 14 rhythms, MIDI type 0 running status, type 1 round trip, bends, tempo, duration, solo, invalid input')
 }
+// Pure library operations, using only the project's existing test scores.
+const {catalog,checkCuration,fingerprint}=require('./catalog.cjs');
+const {communitySongs,curation}=catalog();
+const lib=vm.runInNewContext(modules+'\n'+fs.readFileSync('src/discover.js','utf8')+
+ '\n({directURL,reviewOf,featured,barSlice,barEvents,delta,makeSuggestion,communityEntry,matchesEntry,profileFor,order})',
+ {TextEncoder,TextDecoder,communitySongs,curation,categories:['Community']});
+const get=id=>communitySongs.find(q=>q.contribution.id===id);
+const shur=get('example-shur'),major=get('example-major'),odeSong=get('ode-to-joy');
+assert(communitySongs.length>=14);
+assert.equal(lib.directURL('local-abc'),null);
+assert.equal(lib.directURL('example-shur'),'https://mathindata.github.io/nava-studio/#song=example-shur');
+assert(lib.profileFor('example-shur').versions.includes('example-major'));
+assert.equal(lib.profileFor('unknown-user'),undefined);
+assert(curation.featured.every(lib.featured));
+assert.equal(lib.featured('unknown-user'),false);
+assert.equal(lib.reviewOf('unknown-user'),null);
+const match=lib.communityEntry(odeSong);
+assert(lib.matchesEntry(match,'joy beethoven',{country:'Austria',composer:'Ludwig van Beethoven',tradition:'European classical',period:'19th century'}));
+assert(!lib.matchesEntry(match,'joy',{country:'France'}));
+assert(lib.matchesEntry(lib.communityEntry(shur),'shur nava',{}));
+assert.equal(lib.barSlice(odeSong,9),null);
+const same=lib.barEvents(shur,1),alt=lib.barEvents(major,1);
+assert.equal(lib.delta(same,same).left,0);
+assert(lib.delta(same,alt).left>0);
+assert.equal(lib.barEvents(shur,3),null);
+const repeated=structuredClone(shur);
+repeated.seq=[[0,2]];
+assert.deepEqual(lib.barEvents(repeated,3),lib.barEvents(repeated,1));
+for(const q of communitySongs)for(const n of [1,lib.order(q).length*2]){
+ const size=16*Number(q.meter.split('/')[0])/Number(q.meter.split('/')[1]);
+ for(const ev of lib.barEvents(q,n))assert(ev.x>=0&&ev.l>=1&&ev.x+ev.l<=size);
+}
+const suggestion=lib.makeSuggestion(shur,'Demo',{2:'Test note',1:'Opening'});
+assert.equal(suggestion.notes[0].bar,1);assert.equal(suggestion.notes.length,2);
+assert.throws(()=>lib.makeSuggestion(shur,'Demo',{3:'No such bar'}));
+assert.throws(()=>lib.makeSuggestion(shur,'Demo',{1:' '}));
+const fixture=structuredClone(curation);
+fixture.reviews['ode-to-joy']={musician:'Test only',role:'Fixture',scope:'Test only',evidence:'https://example.org/test',date:'2025-01-01',digest:fingerprint(odeSong)};
+checkCuration(communitySongs,fixture);
+const altered=structuredClone(communitySongs);
+altered.find(q=>q.contribution.id==='ode-to-joy').bpm++;
+assert.throws(()=>checkCuration(altered,fixture),/stale/);
+fixture.reviews['ode-to-joy'].evidence='';
+assert.throws(()=>checkCuration(communitySongs,fixture),/review/);
+console.log('PASS · catalogue, profile credits, features, deep links, search, repeated bars, comparison, correction notes, stale review rejection');

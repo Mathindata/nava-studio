@@ -1,0 +1,21 @@
+{
+  "featured": ["example-shur", "persian-air", "ode-electric"],
+  "profiles": {
+    "nava-demo": {
+      "name": "Nava demo",
+      "bio": "The studio’s two-bar tuning lab. Switch between the major and Shur versions to hear how four scale degrees move.",
+      "versions": ["example-major","example-shur"]
+    },
+    "nava-editions": {
+      "name": "Nava editions",
+      "bio": "Simplified readings from historical scores and two modern arrangements. Open the credits for the edition behind each melody.",
+      "versions": ["persian-air","nouba-ghrib","ode-to-joy","ah-vous-dirai","ode-electric","after-dark"]
+    },
+    "nava-studio": {
+      "name": "Nava Studio",
+      "bio": "Original studies in arrangement, rhythm and tuning produced for Nava Studio.",
+      "versions": ["blue-courtyard","orange-blossom","neon-ferries","orbit-in-blue","fault-line","copper-bridge"]
+    }
+  },
+  "reviews": {}
+}

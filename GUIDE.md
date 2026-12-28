@@ -1,6 +1,25 @@
-# Nava Studio 2.1 beta
+# Nava Studio 3 | Community library
 
-A pattern sequencer for sketching a melody, changing its tuning and rhythm, and arranging it into a song.
+[Browse the library](https://mathindata.github.io/nava-studio/#community) · [Featured](https://mathindata.github.io/nava-studio/#featured) · [Favourites](https://mathindata.github.io/nava-studio/#favourites) · [How to contribute](CONTRIBUTING.md)
+
+## Hear and compare arrangements
+
+Open **Community** or **Songs → Community**. Try the [Shur version of Tehran at Dusk](https://mathindata.github.io/nava-studio/#song=example-shur). **Listen** plays the arrangement. A and B in the main player compare one score under two tunings. **Compare versions** opens a second player for two complete arrangements, including unrelated works and local previews.
+
+Pick A and B, choose a bar and press **Play A** or **Play B**. Each side loops the selected bar in its own meter and tempo. Bar numbers follow the arrangement, counting repeats. Longer versions continue past the end of shorter ones. Held notes restart at the bar boundary. The two diagrams use a common pitch range and a separate percussion strip. Matching events have the same start, length, pitch or drum lane, instrument, layer index and velocity. The count compares score data, including muted layers. Playback respects the mix. A changed event appears once on each side.
+
+**Suggest correction** lets you loop a bar and enter a comment. Change bars to annotate more than one. Save drafts on this device or export a suggestions JSON file. Opening the GitHub draft link sends the prefilled text to GitHub. Check the draft before posting. No comment is posted automatically. For a local entry, use the download option. An actual corrected score is a separate credited version.
+
+## Find, save and share
+
+- Search by title, composer, contributor, scale or keywords. Combine the country, tradition, composer and period menus. Missing tags are left blank. Countries are broad associations with a work or edition. These labels are starting points, not claims of exclusive origin.
+- Star an arrangement to keep its ID in this browser. Clearing site data removes this list. A local favourite needs the same version file loaded again after refresh. No audio or personal score is embedded in a favourite.
+- Select a contributor’s name for their bio and other credited arrangements. Curated credits group specific version IDs. Other profiles group by display name within the local or published collection. Aliases do not establish identity.
+- **Featured** contains editorial selections. **Musician reviewed** only lists published transcriptions with a recorded review for the exact version. A featured work may have no review.
+- **Copy link** opens the selected published version on another device. The link identifies the stored version, excluding temporary changes in the player and private projects. Local previews have no public link.
+- For the other genre tabs, use **Versions, favourites & links** to find the corresponding community entry. The standalone studies and drafts are separate from the published catalogue.
+
+The starter catalogue includes the 12 studio arrangements and two comparison examples. They are identified as practice material in the source credits. Existing personal projects remain on this device. Use **Projects → Prepare a contribution** for an original or authorized work. See [CONTRIBUTING.md](CONTRIBUTING.md) for the publication process.
 
 ## Try the listening comparison
 
