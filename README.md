@@ -1,8 +1,8 @@
-# Nava Studio 4
+# Nava Studio 5
 
-[Play Bach in Hijaz and 6/8](https://mathindata.github.io/nava-studio/#bach) · [Browse ten historical scores](https://mathindata.github.io/nava-studio/#classics) · [Get the repertoire file](Nava-Classics.json)
+[Play full scores](https://mathindata.github.io/nava-studio/#scores) · [Short excerpts](https://mathindata.github.io/nava-studio/#excerpts) · [User guide](GUIDE.md)
 
-Choose **Play all** to hear the opening of Bach’s Prelude in C twice. The second pass adds tombak and daf. In **Sections**, change the tuning, tonic, meter, rhythm or tempo for just a few bars, then save the plan or export it to MIDI or WAV. The release adds eight East Asian scale presets, a touch layout, and six new classical excerpts. The [guide](GUIDE.md) lists the source editions and explains how the reductions work.
+Explore 45 historical scores and movements from nine composers. Compare any passage in another tuning, instrument or rhythm. The pitch overview and playhead follow the entire MIDI transcription. The library includes all three movements of Mozart’s K. 457 and Beethoven’s Pathétique as well as the first two movements of Beethoven’s Fifth Symphony.
 
 [Browse community arrangements](https://mathindata.github.io/nava-studio/#community) · [Featured versions](https://mathindata.github.io/nava-studio/#featured) · [Contribution guide](CONTRIBUTING.md)
 
@@ -27,7 +27,7 @@ Nava maps scale degrees to pitches in cents. Some presets share pitches, includi
 
 ## Run locally
 
-Download the repository, extract it and open **index.html** in a current desktop browser on Windows or Linux. No build, account or server is required. Use the Compare button for the listening exercise.
+For a fully offline copy with the sampled instruments, run `python3 build.py --offline` and open **Nava-Offline.html**. Keep SOUND-LICENSE.txt beside it. Alternatively, run `python3 -m http.server 8000 --bind 127.0.0.1` from the extracted folder and open http://127.0.0.1:8000/. Opening index.html directly can prevent the browser from loading the sample file. Use the Compare button for the listening exercise.
 
 Projects stay in the browser unless you export a file. Local files and hosted pages have separate storage. Back up work before changing devices or clearing site data. The demo link contains no personal composition. GitHub issues are public, so avoid posting private recordings or personal details.
 
@@ -38,6 +38,7 @@ Use Python 3 and Node.js 20 or newer. From the repository root run the following
 ```sh
 python3 build.py
 node tests.cjs
+node score-tests.cjs
 ```
 
 Edit files in `src/` and commit the rebuilt `index.html` and `Nava-Classics.json` with them. The build inlines the HTML, CSS and JavaScript. No npm packages are required. GitHub Pages serves the root of main.
@@ -53,3 +54,7 @@ Edit files in `src/` and commit the rebuilt `index.html` and `Nava-Classics.json
 [Open an issue](https://github.com/Mathindata/nava-studio/issues/new) with your browser and device, what you tried, the result you expected and what you heard. For tuning feedback, include the preset, root, phrase and any preferred cent values. Please share only material you can make public.
 
 No project-wide software license has been selected for this beta.
+
+## Repertoire and instrument files
+
+[Scores.json](Scores.json) contains 45 public-domain MIDI transcriptions from the [Mutopia Project](https://www.mutopiaproject.org/), with source editions and IDs. The MIDI data is base64 encoded. See the [guide](GUIDE.md) for individual credits. The unmodified TimGM6mb.sf2 sample bank is distributed under [GPL version 2](SOUND-LICENSE.txt). Its terms apply to the bank. The offline build embeds an unchanged base64 copy of the same data.

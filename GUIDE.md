@@ -1,8 +1,27 @@
-# Nava Studio 4 | User guide
+# Nava Studio 5 | User guide
 
-## Listen to Bach in Hijaz
+## Playing full scores
 
-Open [Bach → Hijaz](https://mathindata.github.io/nava-studio/#bach) and choose **Play all**. The first four bars of the Prelude in C major, BWV 846, play in 4/4. At 10.91 seconds the same 64 attacks return in the C Hijaz preset with Persian 6/8 on synthesized tombak and daf. The tonic stays C. Listen for D becoming D-flat in bar 2. Try **Edit section 2** by selecting its tile, change Rhythm to **No percussion**, and play again. The added rhythm is a contemporary experiment. The prelude is a keyboard piece. For a symphonic theme choose Beethoven or Dvořák in **Songs → Classics**.
+Open [Full scores](https://mathindata.github.io/nava-studio/#scores) or choose **Songs** on a desktop. On a phone use **Full scores**. Search for a composer or title. Click the pitch overview to jump to the middle or near the end. The counter shows elapsed and total time.
+
+- **Original** plays the score’s pitches and meter. **Variation** lets you explore another scale, tonic or rhythm. Choose a start and end bar to change only part of a piece. Choose an instrument or tempo for either version. Try switching between versions during playback.
+- **Open MIDI** loads your own file into this player for the current tab. Set the source key yourself for imported material. Keep the file for future use. **Copy link** points to a built-in score and excludes temporary settings.
+- **Source MIDI** downloads the original Mutopia data. **MIDI** renders the arrangement with bends where needed. With many simultaneous instruments, microtones can run out of the 15 available melodic MIDI channels. Choose a single instrument or WAV in that case. **WAV** renders stereo audio with an extra second at the end. The full-score player allows up to 15 minutes and 28,000 notes per WAV. Long exports can be memory intensive on mobile.
+- **Edit bars** takes a selection from the source into the existing pattern editor. Choose a short span first. This conversion uses a sixteenth-note grid, a single tempo and meter, a two-octave range per layer and at most eight parts and 96 bars. Large orchestral scores can be played in Full scores. The studio’s section editor still uses its own editable project format.
+- **Songs & excerpts** opens the previous library, including the clearly labelled short readings and the community. The previous comparison link continues to work.
+
+### What the player preserves
+
+The 45 entries contain the whole sequence of events in each credited public-domain MIDI transcription. Separate sonata and symphony movements count separately. The player keeps fractional note timing, register, rests, changes in tempo and meter, and the note lengths supplied in the file. It uses a keyboard-oriented dynamic curve and adds gentle accents for piano scores with uniform velocity. The playback is a new realization. Pedal markings, continuously changing expression, repeats omitted by a transcription, phrasing, and some instrument assignments may differ from a concert performance. No claim of musician review is made.
+
+For a variation the app maps pitches relative to the selected tonic and major or minor scale. It keeps chromatic deviations from the nearest scale degree. The key is an initial reference across the piece, so local modulations may need a narrower range or a different source key. Bar counting starts at the beginning of the MIDI, including any lead-in or pickup. Changing meter stretches each bar into the new length and adds the selected percussion. Where a file has multiple meters, apply a range around the passage you want to explore.
+
+### Sound library
+
+**Full scores → Sounds** or **Projects → Instrument sounds** switches between the sampled bank and synthesis. The sampled voices include piano, harpsichord, classical guitar, violin, cello, flute, clarinet and harp. The orchestral player also uses additional programs from the bank. Several regional instruments including tombak, daf, santur, ney and oud retain their original synthesis. You can replace individual drum strokes and melodic sounds with your own recordings. Choose a voice or stroke, set the pitch of a melodic recording, then load a single clean sound under 6 MB and up to 12 seconds. Use **Listen** and **Reset** to check your choice. It stays in memory in this tab. Export WAV to keep its sound. The MIDI file and project JSON do not embed personal recordings.
+
+The sample bank is the unchanged TimGM6mb.sf2 by Tim Brechbill and David Bolton, distributed separately under GPL version 2. See [credits and terms](SOUND-LICENSE.txt). The built-in player uses selected sample regions and loops. It does not implement every SoundFont generator or velocity layer. The bank loads from this site. If it cannot be read the app falls back to synthesis.
+
 
 ### Build an arrangement
 
@@ -14,7 +33,7 @@ Open [Bach → Hijaz](https://mathindata.github.io/nava-studio/#bach) and choose
 
 ### Ten historical readings
 
-[Open Classics](https://mathindata.github.io/nava-studio/#classics) or download [Nava-Classics.json](Nava-Classics.json). In Projects use **Open a file** to add a collection to the Imported tab for this session. A collection is a JSON object with format `NavaRepertoire1` and a songs array containing ordinary Nava projects with an edition citation. Nothing is uploaded. The eight classical selections and two historical airs are short, editable reductions. Their cited source scores are public domain. No third-party performances or recent editions are bundled. Check reuse terms separately for recordings, new arrangements and other material you add.
+[Open short excerpts](https://mathindata.github.io/nava-studio/#excerpts) or download [Nava-Classics.json](Nava-Classics.json). In Projects use **Open a file** to add a collection to the Imported tab for this session. A collection is a JSON object with format `NavaRepertoire1` and a songs array containing ordinary Nava projects with an edition citation. Nothing is uploaded. The eight classical selections and two historical airs are short, editable reductions. Their cited source scores are public domain. No third-party performances or recent editions are bundled. Check reuse terms separately for recordings, new arrangements and other material you add.
 
 | New reading | Source score | Listening experiment |
 | --- | --- | --- |
@@ -192,3 +211,55 @@ The automated checks cover both MIDI formats, the example's MIDI round trip incl
 - [MaqamWorld – Arabic maqam](https://www.maqamworld.com/en/maqam.php) and [iqa‘at](https://www.maqamworld.com/en/iqaa.php) explain melodic behavior and rhythmic cycles.
 - [Arabic maqam interval chart](https://sites.ualberta.ca/~michaelf/Theory/MAQAM%20chart.pdf) and [quarter-tone tables](https://www.microtonaltheory.com/microtonal-ethnography/arabic-maqamat) inform the simplified Arabic presets.
 - [MIDI Association](https://midi.org/standard-midi-files) and [Standard MIDI File Structure](https://www.ccarh.org/courses/253/handout/smf/) provide file format background.
+
+## Full score source register
+
+Public-domain encodings supplied by the Mutopia Project. Each link identifies the digital transcription and its source. The older scores are the basis of the realizations.
+
+| Composer | Work or movement | Source edition |
+|---|---|---|
+| Beethoven | [Für Elise · WoO 59](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=931) | Breitkopf & Härtel, 1888 |
+| Chopin | [Prelude in E minor · Op. 28 No. 4](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=468) | Peters, 1879 |
+| Joplin | [The Entertainer](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=263) | John Stark & Son, 1902 |
+| Mozart | [Piano Sonata K. 457 · I. Molto allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=356) | Breitkopf & Härtel, 1878 and Schirmer, 1918 |
+| Mozart | [Piano Sonata K. 457 · II. Adagio](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=357) | Breitkopf & Härtel, 1878 and Schirmer, 1918 |
+| Mozart | [Piano Sonata K. 457 · III. Allegro assai](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=358) | Breitkopf & Härtel, 1878 and Schirmer, 1918 |
+| Mozart | [Piano Sonata K. 309 · I. Allegro con spirito](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1379) | Breitkopf & Härtel, 1877–83 |
+| Bach | [Prelude in E major · BWV 854](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1791) | Breitkopf & Härtel, 1866 |
+| Bach | [Prelude in G minor · BWV 861](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=806) | Breitkopf & Härtel, 1866 |
+| Bach | [Prelude in A-flat · BWV 862](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1045) | Breitkopf & Härtel, 1866 |
+| Bach | [Prelude in A minor · BWV 865](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=670) | Breitkopf & Härtel, 1866 |
+| Bach | [The Art of Fugue · Contrapunctus I](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=693) | Breitkopf & Härtel, 1885 |
+| Bach | [The Art of Fugue · Contrapunctus VI](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=734) | Breitkopf & Härtel, 1885 |
+| Beethoven | [Pathétique · I. Grave – Allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=299) | Schirmer, 1894 and Berners, 1908 |
+| Beethoven | [Pathétique · II. Adagio cantabile](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=295) | Berners, 1908 and Peters, 1910 |
+| Beethoven | [Pathétique · III. Rondo](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=296) | Berners, 1908 |
+| Beethoven | [Symphony No. 5 · I. Allegro con brio](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=941) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Symphony No. 5 · II. Andante con moto](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1437) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 1 · I. Allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1211) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 1 · III. Allegretto](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1276) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 1 · IV. Prestissimo](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1277) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 5 · I. Allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=778) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 5 · III. Prestissimo](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=779) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 20 · I. Allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=776) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 20 · II. Tempo di menuetto](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=777) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 24 · I. Adagio – Allegro](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1137) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 24 · II. Allegro vivace](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1161) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 25 · II. Andante](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=956) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 27 · I. Mit Lebhaftigkeit](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=906) | Breitkopf & Härtel, 1862–65 |
+| Beethoven | [Sonata No. 27 · II. Nicht zu geschwind](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=909) | Breitkopf & Härtel, 1862–65 |
+| Brahms | [Intermezzo in A major · Op. 118 No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=535) | N. Simrock, 1892 |
+| Chopin | [Waltz in B minor · Op. 69 No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=511) | Peters, Herrmann Scholtz, 1900 |
+| Chopin | [Étude in C · Op. 10 No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=914) | Peters, Herrmann Scholtz, 1900 |
+| Chopin | [Black Key Étude · Op. 10 No. 5](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=926) | Peters, Herrmann Scholtz, 1900 |
+| Chopin | [Étude in A-flat · Op. 25 No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=489) | Peters, Herrmann Scholtz, 1900 |
+| Joplin | [A Breeze from Alabama](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=485) | Original edition, 1902 |
+| Joplin | [Maple Leaf Rag](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=23) | Original edition, 1899 |
+| Mendelssohn | [Venetian Gondola Song · Op. 30 No. 6](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1741) | Breitkopf & Härtel, 1874–77 |
+| Mendelssohn | [Song Without Words · Op. 85 No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1744) | Breitkopf & Härtel, 1874–77 |
+| Schubert | [Impromptu · D. 899 No. 1](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1192) | Breitkopf & Härtel, 1888 |
+| Schubert | [Impromptu · D. 899 No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1551) | Breitkopf & Härtel, 1888 |
+| Schubert | [Impromptu · D. 899 No. 3](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1193) | Breitkopf & Härtel, 1888 |
+| Schubert | [Impromptu · D. 899 No. 4](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1552) | Breitkopf & Härtel, 1888 |
+| Schubert | [Impromptu · D. 935 No. 2](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1195) | Breitkopf & Härtel, 1888 |
+| Scriabin | [Prelude · Op. 11](https://www.mutopiaproject.org/cgibin/piece-info.cgi?id=1779) | M. P. Belaieff, 1895 |
