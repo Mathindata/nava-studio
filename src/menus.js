@@ -22,7 +22,7 @@ function jsonFile(){download(new Blob([JSON.stringify(p,null,2)],{type:'applicat
 function files(){
  let items=read(projects,[]);
  modal('Projects',sub('This browser autosaves one draft. Save a snapshot here or download an editable file to move between computers.')+
- row(plain('new','New song'),plain('demo','Load demo'))+
+ row(plain('new','New song'),plain('demo','Load demo'))+row(plain('scores','Full scores'),plain('sounds','Instrument sounds'))+
  item('save','folder','Save snapshot',p.name+' · this browser')+item('json','download','Download project','Nava JSON · includes all patterns and layers')+
  item('contribute','notes','Prepare a contribution','Optional · add credits and download a separate file')+
  (read(suiteKey,null)?item('lastParts','notes','Resume last section plan','Local to this device'):'')+
@@ -61,7 +61,7 @@ function settings(i=-1){
  let t=add?track('Oud',0):p.tracks[i],vs=Object.keys(voices).filter(v=>add?(!isDrum(v)||drumIndex()<0):isDrum(v)===isDrum(t.v));
  form(add?'Add layer':'Layer settings',(!add&&isDrum(t.v)?item('kit','tombak','Audition rhythm instruments','Hear individual strokes or switch kits.'):'')+select('Instrument','voice',vs,vs.indexOf(t.v))+
  row(field('Octave shift','oct',t.oct,-2,2),field('Pan · left −100 to right +100','pan',t.pan,-100,100))+
- sub('Instrument and mix changes apply across every pattern. Drum kits use fixed pitches.'),
+ plain('sounds','Samples & sound settings')+sub('Instrument and mix changes apply across every pattern. Drum kits use fixed pitches.'),
  add?'Add layer':'Apply settings',()=>{
  let v=vs[+$('voice').value],oct=num('oct',-2,2),pan=num('pan',-100,100);
  change(()=>{

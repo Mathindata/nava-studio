@@ -1,4 +1,8 @@
 const actions={
+ scores:()=>scoreRoom(),chooseScore:scoreRoom,sounds:soundRoom,sampleLoad:()=>$('ownSound').click(),sampleClear:clearRecording,soundPreview:hearSample,
+ fullListen:()=>performScore(),fullStop:()=>{stopAudition();scoreCursor(0)},fullSource:()=>switchScore(false),fullChange:()=>switchScore(true),
+ fullWav:()=>exportScore('wav'),fullMidi:()=>exportScore('mid'),fullOriginal:()=>exportScore('source'),fullImport:()=>$('ownScore').click(),fullEdit:extractScore,scoreLink:linkScore,shorts:()=>songMenu(8),
+ 
  bach:()=>startSuite(examplePlan()),parts:()=>useScore(p),songParts:()=>useScore(sourceMode?listenBase:listenTuned.q),
  backToSongs:()=>songMenu(libraryTab,libraryChoice),part:i=>{activePart=i;showParts()},
  splitPart:()=>modifyParts('split'),duplicatePart:()=>modifyParts('copy'),dropPart:()=>modifyParts('drop'),
@@ -17,7 +21,7 @@ const actions={
  contribute:versionMenu,personalVersion:()=>contributionForm(false),publicVersion:()=>contributionForm(true),
  localFiles:()=>$('localVersions').click(),clearLocal:()=>{localVersions=[];songMenu(categories.indexOf('Community'),0)},versionDownload:()=>downloadVersion(listenBase),
  compare:compareDemo, demoStart:startComparison, demoSwitch:chooseSide, demoOpen:editComparison, demoShare:shareComparison,
- songs:()=>songMenu(libraryTab,libraryChoice),genre:i=>songMenu(i,0),songPick:pickSong,audition:auditionSong,sourceTune:()=>compareSong(true),targetTune:()=>compareSong(false),loadSong,
+ songs:()=>scoreRoom(),genre:i=>songMenu(i,0),songPick:pickSong,audition:auditionSong,sourceTune:()=>compareSong(true),targetTune:()=>compareSong(false),loadSong,
  kit:rhythmVoice,newTune:()=>startTune(),saveTune,forgetTune,addDegree:()=>resizeTune(1),dropDegree:()=>resizeTune(-1),listenPhrase:()=>listenTuning(true),
  focus:()=>{focusLayer=!focusLayer;drawTools();drawNotes()},
  close:closeModal,apply:()=>dialogFn(),confirm:()=>confirmFn(),help,play,stop:()=>stop(),undo:()=>rewind(false),redo:()=>rewind(true),
@@ -54,7 +58,7 @@ document.addEventListener('click',e=>{
  let b=e.target.closest('button[data-a]');if(b){
   let [a,...args]=b.dataset.a.split(':');
   if(playing&&mode&&!['play','stop','loop','mode','mute','solo','tool'].includes(a))stop(true);
-  if(!['preview','tapPad','kitDemo','sourceTune','targetTune','audition','demoStart','demoSwitch','demoShare','side','loopSuggestion','saveNotes','exportNotes','prepareIssue','star','copyVersion','versionDownload'].includes(a))silencePreview();
+  if(!['fullListen','fullSource','fullStop','fullChange','scoreLink','preview','tapPad','kitDemo','sourceTune','targetTune','audition','demoStart','demoSwitch','demoShare','side','loopSuggestion','saveNotes','exportNotes','prepareIssue','star','copyVersion','versionDownload'].includes(a))silencePreview();
   if(Object.hasOwn(actions,a))actions[a](...args.map(Number));return
  }
  if(e.target.closest('input,select,textarea'))return;

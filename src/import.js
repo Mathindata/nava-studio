@@ -8,7 +8,7 @@ function parseSMF(bytes){
  if(tag()!=='MThd')fail();let h=long();if(h<6||h+8>a.length)fail();
  let type=word(),count=word(),ppq=word();pos=8+h;
  if(type>1||!ppq||ppq>32767||count>256)fail('Use type 0 or 1 MIDI with a ticks-per-quarter time base and up to 256 tracks.');
- let bpm=0,meter='',notes=[],length=0,changes=0;
+ let bpm=0,meter='',notes=[],length=0,changes=0,clock=[];
  for(let t=0;t<count;t++){
   end=a.length;if(tag()!=='MTrk')fail();let size=long();end=pos+size;if(end>a.length)fail();
   let clk=0,run=0,active=new Map(),name='',channels=Array.from({length:16},()=>({prog:0,bend:0,msb:127,lsb:127,range:2}));
@@ -17,8 +17,8 @@ function parseSMF(bytes){
    clk+=vlq();let s=byte();if(s<128){if(!run)fail();pos--;s=run}
    if(s===255||s===240||s===247){
     run=0;let code=s===255?byte():-1,len=vlq();if(pos+len>end)fail();
-    if(code===81&&len===3){if(!bpm)bpm=Math.round(6e7/(a[pos]*65536+a[pos+1]*256+a[pos+2]));else changes++}
-    if(code===88&&len>=2){if(!meter)meter=a[pos]+'/'+2**a[pos+1];else changes++}
+    if(code===81&&len===3){clock.push({x:tick(),bpm:6e7/(a[pos]*65536+a[pos+1]*256+a[pos+2])});if(!bpm)bpm=Math.round(6e7/(a[pos]*65536+a[pos+1]*256+a[pos+2]));else changes++}
+    if(code===88&&len>=2){clock.push({x:tick(),meter:a[pos]+'/'+2**a[pos+1]});if(!meter)meter=a[pos]+'/'+2**a[pos+1];else changes++}
     if(code===3)name=new TextDecoder().decode(a.subarray(pos,pos+Math.min(len,80)));
     pos+=len;if(code===47){pos=end;break}continue
    }
@@ -44,7 +44,7 @@ function parseSMF(bytes){
   length=Math.max(length,tick())
  }
  if(!notes.length)fail('No MIDI note events found.');
- return {notes,bpm:bpm||120,meter:meter||'4/4',length,changes}
+ return {notes,bpm:bpm||120,meter:meter||'4/4',length,changes,clock}
 }
 function convertSMF(data,base,title){
  let q=seed(true),dr=data.notes.some(n=>n.group==='drums'),groups=[...new Set(data.notes.map(n=>n.group))].filter(k=>k!=='drums');

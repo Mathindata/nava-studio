@@ -9,6 +9,7 @@ function stopAudition(){
   old.b.gain.gain.setTargetAtTime(0,ctx.currentTime,.009);
   setTimeout(()=>old.b.gain.disconnect(),90)
  }
+ if($('seekFull'))scoreCursor(+$('seekFull').value/10000);
  if($('auditionPlay'))$('auditionPlay').innerHTML=icon('play')+' Listen';
  if($('listenProgress'))$('listenProgress').style.width='0%'
 }
@@ -43,17 +44,17 @@ function listenEntries(){
  for(let x of read(projects,[])){
   try{validate(x.p);a.push({name:x.p.name,cat:'My songs',info:'Saved snapshot · '+x.date,build:()=>copy(x.p)})}catch{}
  }
- for(const q of classicCollection().songs)a.push({name:q.name,cat:'Classics',info:q.edition,build:()=>copy(q)});
+ for(const q of classicCollection().songs)a.push({name:q.name,cat:'Excerpts',info:q.edition,build:()=>copy(q)});
  if(importedBook)for(const q of importedBook.songs)a.push({name:q.name,cat:'Imported',info:q.edition,build:()=>copy(q)});
  return a.concat(availableVersions().map(communityEntry))
 }
-const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community','Classics'];
+const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community','Excerpts'];
 function songMenu(tab=libraryTab,id=0){
  stop(true);silencePreview();libraryTab=tab;libraryChoice=id;
  listenList=listenEntries().filter(x=>x.cat===categories[tab]);
  if(id>=listenList.length)libraryChoice=0;
  modal('Song library',
- (tab===8?'<div class="row">'+primary('bach','Bach → Hijaz 6/8')+plain('bookFile','Download 10 scores')+'</div>':'')+
+ (tab===8?'<div class="row">'+primary('scores','Full scores')+plain('bookFile','10 short excerpts')+'</div>':'')+
  '<div id="genres">'+[8,0,1,2,3,4,5,6,7,...(importedBook?[9]:[])].map(j=>{const k=categories[j];return btn('genre:'+j,'',k,tab===j?'on':'',k)}).join('')+'</div>'+
  (tab===communityTab?communityToolbar():'')+
  '<div class="songGrid"><div id="songList"></div><div id="songDetail"></div></div>'+

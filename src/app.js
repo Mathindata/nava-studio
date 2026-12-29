@@ -32,7 +32,7 @@ function toast(s){
  $('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)
 }
 function modal(title,html){
- $('modal').classList.remove('libraryOpen','partsOpen');
+ $('modal').classList.remove('libraryOpen','partsOpen','fullRoom');
  $('heading').textContent=title;$('body').innerHTML=html+'<div id="message" role="alert"></div>';
  if(!$('modal').open)$('modal').showModal()
 }

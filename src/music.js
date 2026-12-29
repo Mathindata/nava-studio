@@ -83,6 +83,8 @@ const voices={
   'Pulse Lead':[80,'wave',[1,0,.33,0,.2,0,.14,0,.11],.012,2,.09,.57],
   'Sub Bass':[38,'bass',[1,.09,.02],.01,2,.1,1.1],
   'Drive Guitar':[29,'bass',[1,.79,.56,.51,.28,.25,.2,.13,.09],.005,1.04,.12,.64],
+  Harpsichord:[6,'keys',[1,.55,.41,.2],.003,.5,.16,.7],'Classical Guitar':[24,'oud',[1,.45,.27,.08],.006,.57,.2,.75],
+  'Concert Flute':[73,'flute',[1,.12,.08],.043,4,.16,.7],Cello:[42,'strings',[1,.6,.31,.13],.05,6,.18,.6],Violin:[40,'strings',[1,.69,.38,.18],.04,6,.21,.5],Clarinet:[71,'flute',[1,.08,.47,.04],.04,4,.15,.6],Harp:[46,'santur',[1,.26,.1],.005,.68,.26,.7],
   Tombak:[0,'tombak'],Daf:[0,'daf'],[duo]:[0,'tombak'],
   'Drum Kit':[0,'drum'],'Frame Drum':[0,'drum'],'Electro Kit':[0,'drum']
 };

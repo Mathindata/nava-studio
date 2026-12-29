@@ -5,17 +5,17 @@
 <div class="line"></div><button id="project" data-a="project"></button><span id="saved"></span>
 <div class="space"></div><button data-a="undo" title="Undo (Ctrl Z)" id="undo" data-i="undo"></button><button id="redo" data-a="redo" title="Redo (Ctrl Shift Z)" data-i="redo"></button>
 <button data-a="compare" class="soft compareBtn" data-i="wave" title="Hear the same melody in two tunings">Compare</button><button data-a="help" title="Quick guide" data-i="help"></button><div class="line"></div>
-<button class="border discoverBtn" data-a="community" title="Community library" data-i="library">Community</button><button class="border songsButton" title="Song library" data-a="songs" data-i="notes">Songs</button><button class="border" data-a="files" data-i="folder">Projects</button><button class="primary" data-a="export" data-i="download">Export</button>
+<button class="border discoverBtn" data-a="community" title="Community library" data-i="library">Community</button><button class="border songsButton" title="Full scores and excerpts" data-a="songs" data-i="notes">Songs</button><button class="border" data-a="files" data-i="folder">Projects</button><button class="primary" data-a="export" data-i="download">Export</button>
 </div></header>
 <main class="wrap">
 <section id="transport" class="panel"></section>
-<div id="quick"><button data-a="songs">Songs</button><button data-a="parts">Sections</button><button data-a="bach">Bach → Hijaz</button><button data-a="files">Projects</button></div>
+<div id="quick"><button data-a="shorts">Excerpts</button><button data-a="parts">Sections</button><button data-a="scores">Full scores</button><button data-a="files">Projects</button></div>
 <section class="panel studio">
 <aside><div class="row cap"><h2>Layers</h2><div class="space"></div><button class="small border" data-a="addLayer" data-i="plus" title="Add layer"></button></div><div id="layers"></div></aside>
 <div class="editor"><div id="tools" class="row cap"></div><div id="pageNav"></div><div id="scroller"><div id="roll"></div></div></div>
 </section>
-<section class="panel arrange"><div class="row"><h2>Arrangement</h2><button class="soft" data-a="parts">Sections</button><button class="text fullBach" data-a="bach">Bach → Hijaz</button><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
+<section class="panel arrange"><div class="row"><h2>Arrangement</h2><button class="soft" data-a="parts">Sections</button><button class="text fullScores" data-a="scores">Full scores</button><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
 </main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><div class="space"></div><button data-a="close" data-i="close" title="Close"></button></div><div id="body"></div></dialog>
-<input type="file" id="localVersions" accept=".json" multiple hidden><input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
+<input type="file" id="ownSound" accept="audio/*" hidden><input type="file" id="ownScore" accept=".mid,.midi" hidden><input type="file" id="localVersions" accept=".json" multiple hidden><input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
 <script>/*SCRIPT*/</script></body></html>
