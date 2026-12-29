@@ -1,7 +1,9 @@
 // The audition transport is isolated from the editor. Changes affect upcoming
 // attacks while the time position and rhythm remain fixed.
-let audition=null,libraryTab=0,libraryChoice=0,listenBase,listenTuned,listenList,listenScales,sourceMode=false;
+let audition=null,libraryTab=8,libraryChoice=0,listenBase,listenTuned,listenList,listenScales,sourceMode=false;
+let importedBook=null;
 function stopAudition(){
+ if($('partTime')){partStatus();all('#partStrip button').forEach(el=>el.classList.remove('sounding'))}
  if(audition){
   let old=audition;cancelAnimationFrame(old.demoFrame);audition=null;clearTimeout(old.timer);
   old.b.gain.gain.setTargetAtTime(0,ctx.currentTime,.009);
@@ -41,15 +43,18 @@ function listenEntries(){
  for(let x of read(projects,[])){
   try{validate(x.p);a.push({name:x.p.name,cat:'My songs',info:'Saved snapshot · '+x.date,build:()=>copy(x.p)})}catch{}
  }
+ for(const q of classicCollection().songs)a.push({name:q.name,cat:'Classics',info:q.edition,build:()=>copy(q)});
+ if(importedBook)for(const q of importedBook.songs)a.push({name:q.name,cat:'Imported',info:q.edition,build:()=>copy(q)});
  return a.concat(availableVersions().map(communityEntry))
 }
-const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community'];
+const categories=['Persian','Arabic','European','Pop','Rock','Studies','My songs','Community','Classics'];
 function songMenu(tab=libraryTab,id=0){
  stop(true);silencePreview();libraryTab=tab;libraryChoice=id;
  listenList=listenEntries().filter(x=>x.cat===categories[tab]);
  if(id>=listenList.length)libraryChoice=0;
  modal('Song library',
- '<div id="genres">'+categories.map((k,j)=>btn('genre:'+j,'',k,tab===j?'on':'',k)).join('')+'</div>'+
+ (tab===8?'<div class="row">'+primary('bach','Bach → Hijaz 6/8')+plain('bookFile','Download 10 scores')+'</div>':'')+
+ '<div id="genres">'+[8,0,1,2,3,4,5,6,7,...(importedBook?[9]:[])].map(j=>{const k=categories[j];return btn('genre:'+j,'',k,tab===j?'on':'',k)}).join('')+'</div>'+
  (tab===communityTab?communityToolbar():'')+
  '<div class="songGrid"><div id="songList"></div><div id="songDetail"></div></div>'+
  '<div class="row shelfFoot"><span class="tiny">'+(tab===communityTab?'Local previews clear on reload. Include all parent files.':'Previews leave your draft unchanged.')+'</span>'+btn('open','folder','Import MIDI or project','border','Import MIDI')+'</div>');
@@ -79,7 +84,7 @@ function pickSong(i){
  <div class="row" id="compare">${plain('sourceTune','A · Starting scale')}${plain('targetTune','B · New scale')}</div>
  ${row(select('Root','listenRoot',roots,q.root),tuningSelect('listenScale',listenScales,start))}
  <div class="tiny" id="comparisonNote"></div>
- ${primary('loadSong',entry.credit?'Edit a private copy':'Open in studio')}
+ <div class="row">${plain('songParts','Arrange sections')}${primary('loadSong',entry.credit?'Edit a private copy':'Open in studio')}</div>
  ${entry.credit?communityCredits(q):''}`;
  $('listenScale').onchange=$('listenRoot').onchange=()=>compareSong(false);
  compareSong(true)

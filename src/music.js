@@ -22,6 +22,13 @@ const families={
     'Harmonic minor':[0,200,300,500,700,800,1100],Dorian:[0,200,300,500,700,900,1000],
     Phrygian:[0,100,300,500,700,800,1000],Lydian:[0,200,400,600,700,900,1100],
     Mixolydian:[0,200,400,500,700,900,1000],Locrian:[0,100,300,500,600,800,1000]
+  },
+  'East Asia · Chinese modes':{
+    Gong:[0,200,400,700,900],Shang:[0,200,500,700,1000],Jue:[0,300,500,800,1000],
+    Zhi:[0,200,500,700,900],Yu:[0,300,500,700,1000]
+  },
+  'East Asia · Japan & Okinawa':{
+    'Hirajōshi':[0,200,300,700,800],'In Sen':[0,100,500,700,1000],'Ryūkyū':[0,400,500,700,1100]
   }
 };
 const scales=Object.assign({},...Object.values(families));

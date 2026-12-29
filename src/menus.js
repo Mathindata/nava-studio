@@ -25,7 +25,8 @@ function files(){
  row(plain('new','New song'),plain('demo','Load demo'))+
  item('save','folder','Save snapshot',p.name+' · this browser')+item('json','download','Download project','Nava JSON · includes all patterns and layers')+
  item('contribute','notes','Prepare a contribution','Optional · add credits and download a separate file')+
- item('open','folder','Open project or import MIDI','Nava JSON · MIDI type 0 or 1')+(items.length?list(items.map((a,i)=>item('load:'+i,'notes',a.p.name,a.date)+btn('forget:'+i,'trash','Delete snapshot','danger small'))):''))
+ (read(suiteKey,null)?item('lastParts','notes','Resume last section plan','Local to this device'):'')+
+ item('open','folder','Open a file','Project, sections, repertoire or MIDI')+(items.length?list(items.map((a,i)=>item('load:'+i,'notes',a.p.name,a.date)+btn('forget:'+i,'trash','Delete snapshot','danger small'))):''))
 }
 function loadProject(q){
  try{q=workingScore(q)}catch{return toast('This file is not a valid Nava project.')}

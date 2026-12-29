@@ -60,6 +60,9 @@ function renderWav(p,idx){
    let x=swingTime(p,n[0]);hit(b,p,i,n,(j*N+x)*s,(swingTime(p,n[0]+n[2])-x)*s*.96);
   }
  }));
+ return wavBlob(c)
+}
+function wavBlob(c){
  return c.startRendering().then(audio=>{
    let len=audio.length,buf=new ArrayBuffer(44+len*4),d=new DataView(buf),o=0;
    function str(s){for(let c of s)d.setUint8(o++,c.charCodeAt(0))}
@@ -71,10 +74,10 @@ function renderWav(p,idx){
  })
 }
 // Standard MIDI format 1. Reserve a unique channel per layer/bend combination.
-function midi(p,idx,rounded=false){
+function midi(p,idx,rounded=false,plan=null){
  const u32=n=>[n>>>24,(n>>>16)&255,(n>>>8)&255,n&255],txt=s=>Array.from(new TextEncoder().encode(s));
  function vlq(n){let a=[n&127];while(n>>=7)a.unshift((n&127)|128);return a}
- let seq=order(p,idx),N=bar(p.meter)*2,end=N*seq.length*120,tracks=[];
+ let seq=order(p,idx),N=bar(p.meter)*2,end=(plan?plan.offset:N*seq.length)*120,tracks=[];
  function chunk(name,events){
   let nm=txt(name),data=[0,255,3,...vlq(nm.length),...nm],last=0;
   for(let [time,priority,...ev] of events.sort((a,b)=>a[0]-b[0]||a[1]-b[1])){
@@ -83,14 +86,19 @@ function midi(p,idx,rounded=false){
   data.push(...vlq(end-last),255,47,0);tracks.push(new Uint8Array([...txt('MTrk'),...u32(data.length)]),new Uint8Array(data));
  }
  let [num,den]=p.meter.split('/').map(Number);
- chunk(p.name,[[0,0,255,81,3,...u32(Math.round(6e7/p.bpm)).slice(1)],[0,1,255,88,4,num,Math.log2(den),24,8],
+ if(plan){
+  chunk(p.name,plan.markers.flatMap(({offset,q,name})=>{
+   let [a,b]=q.meter.split('/').map(Number),t=120*offset,n=txt(name);
+   return [[t,0,255,81,3,...u32(Math.round(6e7/q.bpm)).slice(1)],[t,1,255,88,4,a,Math.log2(b),24,8],[t,2,255,6,...vlq(n.length),...n]]
+  }))
+ }else chunk(p.name,[[0,0,255,81,3,...u32(Math.round(6e7/p.bpm)).slice(1)],[0,1,255,88,4,num,Math.log2(den),24,8],
  ...seq.map((k,j)=>{let a=txt(p.patterns[k].name);return [j*N*120,2,255,6,...vlq(a.length),...a]})]);
  let channel=0;
  p.tracks.forEach((t,i)=>{
   if(!audible(p,t))return;
   let chMap=new Map(),events=[],dr=isDrum(t.v);
-  seq.forEach((k,j)=>p.patterns[k].notes[i].forEach(([x,r,l,v])=>{
-   let val=dr?midiDrums(t.v)[r]:pitch(p,r,t),key=Math.round(val),bend=rounded?8192:8192+Math.round(4096*(val-key));
+  function emit(q,[,r,,v],start,finish){
+   let val=dr?midiDrums(t.v)[r]:pitch(q,r,t),key=Math.round(val),bend=rounded?8192:8192+Math.round(4096*(val-key));
    if(!chMap.has(bend)){
     if(channel===9)channel++;
     let ch=dr?9:channel++;
@@ -102,9 +110,11 @@ function midi(p,idx,rounded=false){
       events.push([0,0,224+ch,bend&127,bend>>7]);
     }
    }
-   let ch=chMap.get(bend),time=y=>Math.round(120*(j*N+swingTime(p,y)));
-   events.push([time(x),2,144+ch,key,v],[time(x+l),1,128+ch,key,0])
-  }));
+   let ch=chMap.get(bend),time=y=>Math.round(120*y);
+   events.push([time(start),2,144+ch,key,v],[time(finish),1,128+ch,key,0])
+  }
+  if(plan){for(const e of plan.events)if(e.i===i)emit(e.q,e.n,e.x,e.x+e.d)}
+  else seq.forEach((k,j)=>p.patterns[k].notes[i].forEach(n=>emit(p,n,j*N+swingTime(p,n[0]),j*N+swingTime(p,n[0]+n[2]))));
   if(events.length)chunk(t.v,events)
  });
  return new Blob([new Uint8Array([...txt('MThd'),0,0,0,6,0,1,0,tracks.length/2,1,224]),...tracks],{type:'audio/midi'})

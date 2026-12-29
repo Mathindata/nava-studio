@@ -23,7 +23,7 @@ function bookNotes(s,barLen){
  let at=0,a=[];
  for(let pair of s.match(/.\w/g)||[]){
   let [note,d]=pair,len={s:1,e:2,q:4,d:6,h:8,H:12,w:16}[d];
-  if(note!=='_')a.push([at,note==='c'?6:note==='b'?5:7+Number(note),len,at%barLen===0?106:at%4===0?95:80]);
+  if(note!=='_')a.push([at,note==='c'?6:note==='b'?5:note==='a'?4:note==='A'?17:7+Number(note),len,at%barLen===0?106:at%4===0?95:80]);
   at+=len
  }
  if(at!==barLen)throw Error('Check bar '+s+' ('+at+')');
@@ -40,7 +40,7 @@ function makeSong(entry){
   let ns=[[],[],[],drumNotes(groove,kit)];
   for(let z=0;z<2;z++){
    const j=b+z,x=z*B,tone=bookNotes(bars[j],B);
-   tone.forEach(([start,...rest])=>ns[0].push([start+x,...rest]));
+   tone.forEach(([start,r,...rest])=>ns[0].push([start+x,r+q.tune.length-7,...rest]));
    const root=rock?[0,3,0,6,0,3,4,0][j%8]:pop?[0,5,3,4,0,5,3,0][j%8]:west?(meter==='2/4'?[0,0,3,0,3,0,4,0][j%8]:[0,4,0,4,0,4,0,0][j%8]):0;
    if(rock){
     for(let u of [0,3,6,10,12])for(let d of [0,4])ns[1].push([x+u,root+d,u===12?4:2,78]);
@@ -57,7 +57,7 @@ function makeSong(entry){
  }
  return validate(q)
 }
-// Original two-bar listening exercises. Each traverses its preset's seven degrees.
+// Original two-bar listening exercises. Each traverses its preset's degrees.
 const studyLines=[
  '0124321543263210','0245765421432100','2123456432121010','0142546765423210',
  '0212456435413210','4321234546763210','0243214356764210','2312435654321010',
@@ -69,7 +69,7 @@ const studyLines=[
  '0123432165432210','0232434567643210','0243254653214210','0132436543210120'
 ];
 function scaleStudy(i){
- const s=Object.keys(scales)[i],line=studyLines[i],melody=Array.from(line,(v,j)=>v+'e'+(j===7?'|':'')).join('');
+ const s=Object.keys(scales)[i],line=studyLines[i]||'0123454321032410',melody=Array.from(line,(v,j)=>v+'e'+(j===7?'|':'')).join('');
  let entry=[i<12?'Persian':i<24?'Arabic':'European',s+' study',s,2,'4/4',96,i<12?'Santur':i<24?'Oud':'Soft Piano',i%2?'Daf':'Tombak',melody];
  return makeSong(entry)
 }

@@ -32,7 +32,7 @@ function toast(s){
  $('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)
 }
 function modal(title,html){
- $('modal').classList.remove('libraryOpen');
+ $('modal').classList.remove('libraryOpen','partsOpen');
  $('heading').textContent=title;$('body').innerHTML=html+'<div id="message" role="alert"></div>';
  if(!$('modal').open)$('modal').showModal()
 }
@@ -76,7 +76,7 @@ function drawTools(){
  ['pencil','select','erase'].map((k,i)=>btn('tool:'+i,k,['Draw (D) · Drag for length','Select (S) · Drag a rectangle','Erase (E)'][i],tool===i?'on':'')).join('')+
  line+btn('copy','copy','Copy selection or whole layer (Ctrl C)','', '',!notes().length)+btn('paste','paste','Paste at cursor (Ctrl V)','','',!clipboard)+btn('remove','trash','Delete selection or clear layer','','',!notes().length)+space+
  btn('focus','eye',focusLayer?'Show all layers':'Dim other layers',focusLayer?'on':'')+
- (selected.length?btn('edit','','Adjust selected notes','soft',selected.length+' selected'):'')+btn('snap','grid','Grid snap','', '1/'+(16/snap)+down)+btn('ideas','sparkle','Open musical ideas','soft','Ideas')
+ (selected.length?btn('edit','','Adjust selected notes','soft',selected.length+' selected'):'')+btn('snap','grid','Grid snap','', '1/'+(16/snap)+down)+btn('ideas','sparkle','Open musical ideas','soft','Ideas')+btn('extraTools','more','Toggle editing tools')
 }
 function drawGrid(){
  const beat=p.meter.endsWith('/8')?2:4,D=drumIndex();
@@ -86,7 +86,7 @@ function drawGrid(){
  let labels=Array.from({length:top+1},(_,j)=>`<div class="pitch ${(top-j)%size===0?'root':''}" data-row="${top-j}" title="Degree ${(top-j)%size+1} · ${p.tune[(top-j)%size]} cents">${label(p,top-j)}</div>`).join('');
  const board=(id,l)=>`<div class="board ${id}"><div>${l}</div><div id="${id}" class="lattice" style="--unit:${100/N()}%;--beat:${100*beat/N()}%"></div></div>`;
  $('roll').innerHTML='<div class="ruler">'+Array.from({length:N()/beat},(_,j)=>`<span class="${j%(N()/beat/2)?'':'start'}">${1+Math.floor(j*beat/bar(p.meter))}.${1+j%(bar(p.meter)/beat)}</span>`).join('')+'</div>'+board('melody',labels)+(D<0?'':board('drums',lanes(p.tracks[D].v).map((s,r)=>`<div class="pitch" data-drum="${r}">${s}</div>`).reverse().join('')))+'<div id="cursor"></div>';
- drawNotes();cursor(step)
+ drawNotes();cursor(step);fitGrid()
 }
 function drawNotes(){
  let a=['',''];
@@ -171,3 +171,32 @@ function play(){
  schedule();show()
 }
 
+
+// Large enough cells to draw on touch screens. The ruler can also be swiped.
+function fitGrid(){
+ const box=$('scroller'),small=window.matchMedia('(max-width:920px)').matches;
+ if(!box||!$('melody'))return;
+ const width=box.clientWidth,g=drumRows()===6?68:61;
+ $('roll').style.width=small?Math.max(width,g+N()*(window.innerWidth>=711?21:26))+'px':'';
+ if(!small){$('pageNav').style.display='none';return;}
+ const count=Math.ceil(($('roll').offsetWidth-g)/Math.max(1,width-g));
+ const nav=$('pageNav');
+ nav.innerHTML=plain('pageGrid:-1','‹ Back')+'<span id="gridRange"></span>'+plain('pageGrid:1','Next ›');
+ nav.style.display=count>1?'flex':'none';
+ box.onscroll=gridRange;gridRange()
+}
+function gridRange(){
+ const box=$('scroller'),g=drumRows()===6?68:61;
+ if(!$('gridRange'))return;
+ const unit=($('roll').offsetWidth-g)/N();
+ $('gridRange').textContent='Steps '+(1+Math.floor(box.scrollLeft/unit))+'–'+Math.min(N(),Math.ceil((box.scrollLeft+box.clientWidth-g)/unit))+' of '+N();
+ const [left,right]=all('#pageNav button');
+ left.disabled=box.scrollLeft<1;right.disabled=box.scrollLeft+box.clientWidth>=box.scrollWidth-1
+}
+function pageGrid(i){
+ const box=$('scroller'),g=drumRows()===6?68:61;
+ const step=($('roll').offsetWidth-g)/N();
+ box.scrollLeft+=i*Math.max(1,Math.floor((box.clientWidth-g)/step)-1)*step;
+ gridRange()
+}
+window.addEventListener('resize',fitGrid);

@@ -76,7 +76,7 @@ function workingScore(q){
 }
 function versionFile(project,values,id){
  const q=workingScore(project),parent=q.basedOn;
- delete q.basedOn;
+ delete q.basedOn;delete q.edition;
  q.name=values.title;
  q.contribution={
   id,visibility:values.visibility??'private',workId:parent?.workId??id,parentId:parent?.id??null,

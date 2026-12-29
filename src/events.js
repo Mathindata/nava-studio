@@ -1,4 +1,14 @@
 const actions={
+ bach:()=>startSuite(examplePlan()),parts:()=>useScore(p),songParts:()=>useScore(sourceMode?listenBase:listenTuned.q),
+ backToSongs:()=>songMenu(libraryTab,libraryChoice),part:i=>{activePart=i;showParts()},
+ splitPart:()=>modifyParts('split'),duplicatePart:()=>modifyParts('copy'),dropPart:()=>modifyParts('drop'),
+ playParts:()=>runParts('play'),onePart:()=>runParts('single'),stopParts:stopAudition,
+ partMidi:()=>runParts('midi'),partWav:()=>runParts('wav'),planFile:()=>runParts('save'),
+ studioParts:()=>{mode=1;loadProject(suite.source)},
+ lastParts:()=>{try{startSuite(read(suiteKey,null))}catch{toast('Unable to restore that plan. Try opening the saved file.')}},
+ bookFile:()=>download(new Blob([JSON.stringify(classicCollection(),null,2)],{type:'application/json'}),'.json','Nava-Classics'),
+ pageGrid:i=>pageGrid(i),extraTools:()=>{$('tools').classList.toggle('expanded')},
+ 
  community:()=>songMenu(communityTab),edition:()=>openVersion(listenList[libraryChoice].versionId),
  star:toggleStar,shelfView:setShelf,resetFilters,artist:showProfile,visit:i=>songMenu(communityTab,i),
  backVersion:()=>songMenu(communityTab,libraryChoice),copyVersion,versions:compareVersions,
@@ -59,7 +69,13 @@ $('file').onchange=async e=>{
  try{
   if(f.size>10000000)throw Error('Choose a file up to 10 MB.');
   if(/\.midi?$/i.test(f.name))importDialog(parseSMF(await f.arrayBuffer()),f.name.replace(/\.midi?$/i,''));
-  else loadProject(JSON.parse(await f.text()))
+  else {
+   const data=JSON.parse(await f.text());
+   if(data.format==='NavaRepertoire1'){
+    importedBook=checkCollection(data);categories[9]='Imported';songMenu(9)
+   }else if(data.format==='NavaSections1')startSuite(data);
+   else loadProject(data)
+  }
  }catch(err){files();toast(err instanceof SyntaxError?'Choose a valid Nava JSON or MIDI file.':err.message)}
 };
 document.addEventListener('input',e=>{

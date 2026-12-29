@@ -100,6 +100,8 @@ async function copyVersion(){
 function routeLibrary(){
  const h=location.hash;
  if(!h)return;
+ if(h==='#bach')return startSuite(examplePlan());
+ if(h==='#classics')return songMenu(8);
  if(h==='#compare')return compareDemo();
  if(h==='#community')return songMenu(communityTab);
  if(h==='#featured'||h==='#favourites'){songMenu(communityTab);setShelf(h==='#featured'?2:1);return}

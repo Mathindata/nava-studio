@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nava Studio · Compare musical tunings</title><meta name="description" content="Hear the same phrase in D major and D Shur. Explore Persian and Arabic tuning presets, compose in your browser and export WAV or MIDI."><meta name="theme-color" content="#7247e6"><meta property="og:title" content="Nava Studio · One melody, two tunings"><meta property="og:description" content="Switch between D major and D Shur while a two-bar phrase plays. Then make it your own.">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nava Studio · Compare musical tunings</title><meta name="description" content="Hear the same phrase in D major and D Shur. Explore Persian, East Asian and Arabic tuning presets, compose in your browser and export WAV or MIDI."><meta name="theme-color" content="#7247e6"><meta property="og:title" content="Nava Studio · One melody, two tunings"><meta property="og:description" content="Switch between D major and D Shur while a two-bar phrase plays. Then make it your own.">
 <style>/*STYLE*/</style></head><body>
 <header><div class="head wrap">
 <div class="brand"><svg viewBox="0 0 40 36" width="39" height="36" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"><path d="M3 15v7M10 9v18M17 4v27M24 11v14M31 7v21M38 15v6"/></svg>Nava</div>
@@ -9,11 +9,12 @@
 </div></header>
 <main class="wrap">
 <section id="transport" class="panel"></section>
+<div id="quick"><button data-a="songs">Songs</button><button data-a="parts">Sections</button><button data-a="bach">Bach → Hijaz</button><button data-a="files">Projects</button></div>
 <section class="panel studio">
 <aside><div class="row cap"><h2>Layers</h2><div class="space"></div><button class="small border" data-a="addLayer" data-i="plus" title="Add layer"></button></div><div id="layers"></div></aside>
-<div class="editor"><div id="tools" class="row cap"></div><div id="scroller"><div id="roll"></div></div></div>
+<div class="editor"><div id="tools" class="row cap"></div><div id="pageNav"></div><div id="scroller"><div id="roll"></div></div></div>
 </section>
-<section class="panel arrange"><div class="row"><h2>Arrangement</h2><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
+<section class="panel arrange"><div class="row"><h2>Arrangement</h2><button class="soft" data-a="parts">Sections</button><button class="text fullBach" data-a="bach">Bach → Hijaz</button><span id="duration"></span><div class="space"></div><button data-a="patterns" data-i="library" class="text">Pattern library</button></div><div id="clips"></div></section>
 </main>
 <dialog id="modal"><div class="row"><h2 id="heading"></h2><div class="space"></div><button data-a="close" data-i="close" title="Close"></button></div><div id="body"></div></dialog>
 <input type="file" id="localVersions" accept=".json" multiple hidden><input id="file" type="file" accept=".json,.nava,.mid,.midi" hidden><div id="toast" role="status"></div>
