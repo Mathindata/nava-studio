@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
-const modules=['music','audio','import','percussion','repertoire','compare','community'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
+const modules=['music','audio','import','percussion','repertoire','compare','community','tuning','classics','sections'].map(k=>fs.readFileSync('src/'+k+'.js','utf8')).join('\n');
 new vm.Script(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]);
 const run=vm.runInNewContext(modules+'\n('+suite.toString()+')()', {assert,console,TextEncoder,TextDecoder,Blob});
 run.catch(e=>{console.error(e);process.exitCode=1});
@@ -50,10 +50,10 @@ async function suite(){
  forcedSide=1;assert.equal(trialSide(0),1);forcedSide=0;assert.equal(trialSide(32),0);forcedSide=null;
  console.log('PASS · fixed rhythm, A/B switching, 50 cent offset and diagram position');
  let p=validate(seed());assert.equal(order(p).length,5);
- assert.equal(order(p,0).length,1);assert.equal(Object.keys(scales).length,32);
+ assert.equal(order(p,0).length,1);assert.equal(Object.keys(scales).length,40);
  assert.equal(pitch(p,8),63.5);
  for(let [name,tune] of Object.entries(scales)){
-  let q=validate({...copy(p),scale:name,tune});
+  let q=validate(retune(p,name,tune,0).q);
   for(let r=1;r<=14;r++)assert(pitch(q,r)>pitch(q,r-1));
  }
  for(let m of meters)for(let to of meters){
@@ -81,7 +81,43 @@ async function suite(){
  p.tracks[0].solo=true;
  let solo=parseSMF(await midi(p,0).arrayBuffer());assert.equal(solo.notes.length,p.patterns[0].notes[0].length);
  let invalid=copy(p);invalid.patterns[0].notes[0][0][1]=17;assert.throws(()=>validate(invalid));
- let songs=[...book.map(makeSong),...studyLines.map((_,i)=>scaleStudy(i))];assert.equal(songs.length,44);
+ let songs=[...book.map(makeSong),...Object.keys(scales).map((_,i)=>scaleStudy(i)),...historical.map(reading)];assert.equal(songs.length,58);
+ {
+ const collection=checkCollection(classicCollection());
+ assert.equal(collection.songs.length,10);
+ assert.throws(()=>checkCollection({...collection,songs:[{}]}));
+ const plan=examplePlan(),frozen=JSON.stringify(plan),path=sectionTimeline(plan);
+ assert.equal(path.markers.length,2);assert.equal(path.offset,112);
+ assert.equal(path.bars.length,8);assert.equal(JSON.stringify(plan),frozen);
+ assert.equal(path.markers[1].offset,64);
+ assert.equal(path.markers[1].q.groove,'Persian 6/8');
+ assert(Math.abs(path.seconds-20.90909)<.0001);
+ const tones=path.events.filter(e=>!isDrum(e.q.tracks[e.i].v));
+ const note=e=>pitch(e.q,e.n[1],e.q.tracks[e.i]);
+ assert.deepEqual(tones.slice(0,8).map(note),[60,64,67,72,76,67,72,76]);
+ assert.deepEqual(tones.slice(32,40).map(note),[59,62,67,74,77,67,74,77]);
+ assert.equal(tones.length,128);assert.equal(note(tones[81]),61);
+ assert.equal(tones[65].x,64.75);
+ assert(path.events.some(e=>e.i===1&&e.x===64));
+ const bytes=await midi(path.base,null,false,path).arrayBuffer();
+ const smf=parseSMF(bytes);assert.equal(smf.notes.length,path.events.length);
+ assert.equal(smf.length,112);
+ const binary=Array.from(new Uint8Array(bytes)).join(',');
+ for(const msg of ['255,88,4,4,2','255,88,4,6,3'])assert(binary.includes(msg));
+ const edited=copy(plan);
+ Object.assign(edited.sections[1],{from:2,to:2,repeat:3,scale:'Gong',tune:scales.Gong,groove:'Off'});
+ const changed=sectionTimeline(edited);
+ assert.equal(changed.bars.length,7);
+ assert.equal(changed.events.length,64+48);
+ assert.throws(()=>checkPlan({...plan,sections:[]}));
+ for(let patch of [{from:0},{to:7},{repeat:0},{bpm:1},{groove:'Maqsum'},{tune:[0,0,2,4]}])
+   assert.throws(()=>checkPlan({...plan,sections:[{...plan.sections[1],...patch}]}));
+ for(const song of collection.songs){
+  const section=wholeSection(song),path=sectionTimeline({format:'NavaSections1',source:song,sections:[section]});
+  assert.equal(path.events.length,song.patterns.reduce((n,a)=>n+a.notes.flat().length,0))
+ }
+ console.log('PASS · historical repertoire, section timing, Hijaz, pentatonic repeats, MIDI meter changes and import checks')
+ }
  let nTests=0;
  for(let project of songs){
    for(let [name,tune] of Object.entries(scales)){
@@ -115,7 +151,7 @@ async function suite(){
   assert.equal(new Set(outputs).size,6)
  }
  console.log('PASS · '+songs.length+' pieces, '+nTests+' scale conversions, 6 percussion presets, MIDI mapping and six distinct drum buffers at 44.1 and 48 kHz');
- console.log('PASS · syntax, demo, 32 scales, 100 meter conversions, 14 rhythms, MIDI type 0 running status, type 1 round trip, bends, tempo, duration, solo, invalid input')
+ console.log('PASS · syntax, demo, 40 scales, 100 meter conversions, 14 rhythms, MIDI type 0 running status, type 1 round trip, bends, tempo, duration, solo, invalid input')
 }
 // Pure library operations, using only the project's existing test scores.
 const {catalog,checkCuration,fingerprint}=require('./catalog.cjs');

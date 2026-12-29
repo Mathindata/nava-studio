@@ -1,4 +1,40 @@
-# Nava Studio 3 | Community library
+# Nava Studio 4 | User guide
+
+## Listen to Bach in Hijaz
+
+Open [Bach → Hijaz](https://mathindata.github.io/nava-studio/#bach) and choose **Play all**. The first four bars of the Prelude in C major, BWV 846, play in 4/4. At 10.91 seconds the same 64 attacks return in the C Hijaz preset with Persian 6/8 on synthesized tombak and daf. The tonic stays C. Listen for D becoming D-flat in bar 2. Try **Edit section 2** by selecting its tile, change Rhythm to **No percussion**, and play again. The added rhythm is a contemporary experiment. The prelude is a keyboard piece. For a symphonic theme choose Beethoven or Dvořák in **Songs → Classics**.
+
+### Build an arrangement
+
+1. Open **Sections** above the grid on a phone or tablet, or beside **Arrangement** on desktop. In Songs choose **Arrange sections** to begin with the version currently selected in the player.
+2. For a change halfway through an eight-bar song, choose **Split**. Select bars 5–8, choose a scale, tonic, tempo and meter, then choose a rhythm for that meter. The source bar numbers include repetitions. Adjust either endpoint to choose a different boundary. Duplicate a section to try different settings on the same bars.
+3. Use **Hear section** to check one part or **Play all** to hear the sequence. The green highlight follows playback. The purple tile remains the one being edited. BPM counts quarter notes even in 6/8. The original rhythm option stretches existing percussion. Pick **Persian 6/8** or **Daf circle** to replace it with a different accent pattern. Source mute and solo settings still apply.
+4. Choose **Save plan** to keep the source and settings together. Open that file through **Projects → Open a file**. Projects can resume the last edited plan on this device. A plan contains a snapshot. Later edits in the main studio do not change it. Use the WAV or MIDI buttons inside Sections to export all sections. Studio playback and Export refer to the source.
+5. Section playback retains fractional timing within each bar. The editable grid uses integer sixteenths. The plan supports up to 32 sections and 16 repeats per section. Playback and export are bounded at 599 seconds and 28,000 audible notes. MIDI includes tempo, meter and markers. MIDI import uses initial tempo and meter, so keep the plan for exact editing.
+
+### Ten historical readings
+
+[Open Classics](https://mathindata.github.io/nava-studio/#classics) or download [Nava-Classics.json](Nava-Classics.json). In Projects use **Open a file** to add a collection to the Imported tab for this session. A collection is a JSON object with format `NavaRepertoire1` and a songs array containing ordinary Nava projects with an edition citation. Nothing is uploaded. The eight classical selections and two historical airs are short, editable reductions. Their cited source scores are public domain. No third-party performances or recent editions are bundled. Check reuse terms separately for recordings, new arrangements and other material you add.
+
+| New reading | Source score | Listening experiment |
+| --- | --- | --- |
+| Bach, Prelude in C | [BWV 846, Franz Kroll, Breitkopf & Härtel, 1866](https://imslp.org/wiki/Prelude_and_Fugue_in_C_major,_BWV_846_(Bach,_Johann_Sebastian)) | Compare major and Hijaz in the dedicated demo. |
+| Mozart, Eine kleine Nachtmusik | [K. 525, Mozarts Werke XIII/9, 1883](https://imslp.org/wiki/Eine_kleine_Nachtmusik,_K.525_(Mozart,_Wolfgang_Amadeus)) | Try Gong on the opening arpeggios. |
+| Petzold, Minuet in G | [BWV Anh. 114, Anna Magdalena Bach notebook, 1725, p. 44](https://imslp.org/wiki/Minuet_in_G_major,_BWV_Anh.114_(Pezold,_Christian)) | Compare the 3/4 pulse with 6/8. |
+| Brahms, Lullaby | [Op. 49, No. 4, Simrock, c. 1868](https://imslp.org/wiki/5_Lieder,_Op.49_(Brahms,_Johannes)) | Hear the pickup in Shur. |
+| Dvořák, New World Symphony, Largo | [Op. 95, Simrock, 1894](https://imslp.org/wiki/Symphony_No.9,_Op.95_(Dvořák,_Antonín)) | Try Yu at a slow tempo. |
+| Grieg, Morning Mood | [Peer Gynt Suite No. 1, Op. 46, 1888 manuscript](https://imslp.org/wiki/Peer_Gynt_Suite_No.1,_Op.46_(Grieg,_Edvard)) | Try the Ryūkyū preset over Daf circle. |
+
+The existing Beethoven, Mozart K. 265, Persian Air and Nouba Ghrib selections are documented below. These studies simplify rhythm, octave, voicing and endings. There has been no independent musician review.
+
+### East Asian presets
+
+Eight starting points use five pitches to the octave. Chinese **Gong, Shang, Jue, Zhi and Yu** rotate the same set of five pitches and move the new tonic to zero. The Japanese **Hirajōshi** and **In Sen** presets use 0–200–300–700–800 and 0–100–500–700–1000 cents. The Okinawan **Ryūkyū** preset uses 0–400–500–700–1100. Listen under **Songs → Studies**. Adjust the cents in the scale editor to explore other tunings. Mapping seven degrees to five can make different pitches coincide. These pitch collections alone cannot model a musical tradition.
+
+### Small screens
+
+On phones use the quick row for Songs, Sections, the Bach demo and Projects. Tap the three-dot button next to the drawing tools for copy, paste, grid snap and ideas. Swipe through layer cards, use Next or Back to page across the grid, and scroll vertically on the pitch names. Tablets show a wider grid and more tools. Desktop keeps the mixer at the side. Controls are prioritized by task and screen width. The app does not track usage across devices.
+
 
 [Browse the library](https://mathindata.github.io/nava-studio/#community) · [Featured](https://mathindata.github.io/nava-studio/#featured) · [Favourites](https://mathindata.github.io/nava-studio/#favourites) · [How to contribute](CONTRIBUTING.md)
 
@@ -33,7 +69,7 @@ The second scale degree changes from 200 to 150 cents above D. The third, sixth 
 
 Choose **Songs → European → Ode to Joy**. Press **Listen**, choose **Homayun**, then alternate **A · Starting scale** and **B · New scale**. The play position keeps moving. New notes take the new tuning and notes already sounding finish naturally. Try a different root, then choose **Open in studio** to edit or export the active version. Closing the library leaves your draft unchanged. Opening a song replaces the draft, so download or save a snapshot first if you want to keep it.
 
-The **Studies** tab has a short original listening exercise for each of the 32 built-in scales. **My songs** includes the current project and saved snapshots from this browser. Use **Import MIDI** to bring in your own music, then **Projects → Save snapshot** to keep it on this device. WAV and MP3 recordings cannot be transcribed by the importer.
+The **Studies** tab has a short original listening exercise for each of the 40 built-in scales. **My songs** includes the current project and saved snapshots from this browser. Use **Import MIDI** to bring in your own music, then **Projects → Save snapshot** to keep it on this device. WAV and MP3 recordings cannot be transcribed by the importer.
 
 | Collection | Arrangements |
 | --- | --- |
@@ -43,7 +79,7 @@ The **Studies** tab has a short original listening exercise for each of the 32 b
 | Pop | Neon Ferries, Orbit in Blue, Twinkle · After Dark |
 | Rock | Fault Line, Copper Bridge, Ode to Joy · Electric |
 
-The four historical melodies are simplified instrumental readings. Two also have new pop or rock arrangements. The remaining six pieces and all 32 studies are original examples. Any arrangement can be auditioned in any built-in or saved tuning. These transpositions are experiments. They do not establish the historical dastgāh or maqam of a tune. The app does not include commercial recordings or modern chart hits.
+The four historical melodies in these five tabs are simplified instrumental readings. Two also have new pop or rock arrangements. The remaining six pieces and all 40 studies are original examples. Any arrangement can be auditioned in any built-in or saved tuning. These transpositions are experiments. They do not establish the historical dastgāh or maqam of a tune. The app does not include commercial recordings or modern chart hits.
 
 ### Play tombak and daf
 
@@ -146,7 +182,7 @@ The original request combines fast sketching, musical guidance and production. K
 
 The source bundle includes the Python build script, JavaScript modules, stylesheet, HTML shell, tests and the ready-to-open app. For a fresh build from the extracted directory, run `python build.py` on Windows or `python3 build.py` on Linux, then `node tests.cjs` using a recent Node.js version. The build produces a self-contained file at the repository root as index.html. Serve that directory on any static web host. No dependencies are needed to run the finished HTML.
 
-The automated checks cover both MIDI formats, the example's MIDI round trip including microtones, invalid input, all 32 tunings, 100 ordered meter conversions, all drum cycles, solo filtering, the six synthesized percussion strokes at two sample rates, and 1,804 tuning conversions across 44 examples. Browser checks used Chromium. Separate native Windows and Linux desktop installations and external MIDI hardware have not been tested.
+The automated checks cover both MIDI formats, the example's MIDI round trip including microtones, invalid input, all 40 tunings, 100 ordered meter conversions, all drum cycles, solo filtering, the six synthesized percussion strokes at two sample rates, and 2,842 tuning conversions across 58 examples. Browser checks used Chromium. Separate native Windows and Linux desktop installations and external MIDI hardware have not been tested.
 
 ### References and interpretation
 

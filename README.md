@@ -1,4 +1,8 @@
-# Nava Studio 3
+# Nava Studio 4
+
+[Play Bach in Hijaz and 6/8](https://mathindata.github.io/nava-studio/#bach) · [Browse ten historical scores](https://mathindata.github.io/nava-studio/#classics) · [Get the repertoire file](Nava-Classics.json)
+
+Choose **Play all** to hear the opening of Bach’s Prelude in C twice. The second pass adds tombak and daf. In **Sections**, change the tuning, tonic, meter, rhythm or tempo for just a few bars, then save the plan or export it to MIDI or WAV. The release adds eight East Asian scale presets, a touch layout, and six new classical excerpts. The [guide](GUIDE.md) lists the source editions and explains how the reductions work.
 
 [Browse community arrangements](https://mathindata.github.io/nava-studio/#community) · [Featured versions](https://mathindata.github.io/nava-studio/#featured) · [Contribution guide](CONTRIBUTING.md)
 
@@ -15,7 +19,7 @@ Nava is a browser sequencer for exploring how a melody changes when the interval
 3. Change the scale, edit a note or switch off a layer. Try the tombak and daf individually.
 4. Export WAV to preserve the synthesized sound. Download the project JSON to edit later.
 
-The studio has 32 tuning presets, a custom scale editor, 12 arrangements, 32 studies, a rhythm library, layered editing, repeating patterns, MIDI import and MIDI and WAV export. See the [guide](GUIDE.md) for keyboard controls, limits and source editions.
+The studio has 40 tuning presets, a custom scale editor, 18 arrangements, 40 studies, a rhythm library, layered editing, repeating patterns, MIDI import and MIDI and WAV export. See the [guide](GUIDE.md) for keyboard controls, limits and source editions.
 
 ## How to interpret the presets
 
@@ -36,7 +40,7 @@ python3 build.py
 node tests.cjs
 ```
 
-Edit files in `src/` and commit the rebuilt `index.html` with them. The build inlines the HTML, CSS and JavaScript. No npm packages are required. GitHub Pages serves the root of main.
+Edit files in `src/` and commit the rebuilt `index.html` and `Nava-Classics.json` with them. The build inlines the HTML, CSS and JavaScript. No npm packages are required. GitHub Pages serves the root of main.
 
 - **community.js** handles credited versions and local imports. **discover.js** handles browsing, version comparison and annotations. **catalog.cjs** validates entries and editorial records.
 - **music.js** defines pitches, patterns and meter changes. **tuning.js** manages custom scales.
